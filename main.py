@@ -1,6 +1,7 @@
 import os
 import json
 import uvicorn
+import asyncio
 from google import genai
 from google.genai import types
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
@@ -47,10 +48,42 @@ sessions = {}
 # Create FastAPI app
 app = FastAPI()
 
-def gemini_response(chat_session, user_prompt):
-    """Get a response from the Gemini API."""
-    response = chat_session.send_message(user_prompt)
-    return response.text
+async def respond(websocket, chat, prompt):
+    """Helper function to get a response from Gemini and send it back over WebSocket"""
+    try:
+        async for chunk in await chat.send_message_stream(prompt):
+            if not chunk.text: continue          # skip empty or tool-call chunks
+
+            await websocket.send_text(json.dumps({
+                "type": "text",
+                "token": chunk.text,
+                "last": False,
+            }))
+
+            print(f"Sent chunk: {chunk.text}")
+
+        # reply finished: tell Twilio, no new Gemini call
+        await websocket.send_text(json.dumps({
+            "type": "text",
+            "token": "",
+            "last": True,
+        }))
+    except asyncio.CancelledError:
+        print("Response generation was cancelled.")
+        raise
+
+    except Exception as e:
+        print(f"Error during response generation: {e}")
+        try:
+            await websocket.send_text(json.dumps({
+                "type": "text",
+                "token": "Sorry, I had a small glitch. Could you say that again?",
+                "last": True,
+            }))
+        except Exception as send_error:
+            print(f"Error sending error message over WebSocket: {send_error}")
+            # possible user hung up, so we can't send a message back. Just log and continue.
+
 
 @app.post("/twiml")
 async def twiml_endpoint():
@@ -71,6 +104,11 @@ async def websocket_endpoint(websocket: WebSocket):
     """WebSocket endpoint for real-time communication"""
     await websocket.accept()
     call_sid = None
+    reply_task = None
+
+    def cancel_reply():
+        if reply_task and not reply_task.done():
+            reply_task.cancel()
     
     try:
         while True:
@@ -81,7 +119,7 @@ async def websocket_endpoint(websocket: WebSocket):
                 call_sid = message["callSid"]
                 print(f"Setup for call: {call_sid}")
                 # Start a new chat session for this call using the new SDK
-                sessions[call_sid] = client.chats.create(
+                sessions[call_sid] = client.aio.chats.create(
                     model="gemini-3.5-flash-lite",
                     config=types.GenerateContentConfig(
                         system_instruction=SYSTEM_PROMPT,
@@ -98,32 +136,25 @@ async def websocket_endpoint(websocket: WebSocket):
                 print(f"Processing prompt: {user_prompt}")
                 
                 chat_session = sessions[call_sid]
-                response_text = gemini_response(chat_session, user_prompt)
+
+                cancel_reply()     # a new prompt replaces any old reply
+                reply_task = asyncio.create_task(
+                    respond(websocket, chat_session, message["voicePrompt"]))
                 
-                # The chat_session object automatically maintains history.
-                
-                # Send the complete response back to Twilio.
-                # Twilio's ConversationRelay will handle the text-to-speech conversion.
-                await websocket.send_text(
-                    json.dumps({
-                        "type": "text",
-                        "token": response_text,
-                        "last": True  # Indicate this is the full and final message
-                    })
-                )
-                print(f"Sent response: {response_text}")
-                
+                print("Reply complete")
+
             elif message["type"] == "interrupt":
                 print(f"Handling interruption for call {call_sid}.")
+                cancel_reply()
                 
             else:
                 print(f"Unknown message type received: {message['type']}")
                 
     except WebSocketDisconnect:
         print(f"WebSocket connection closed for call {call_sid}")
-        if call_sid in sessions:
-            sessions.pop(call_sid)
-            print(f"Cleared session for call {call_sid}")
+    finally:
+        cancel_reply()
+        sessions.pop(call_sid, None)
 
 if __name__ == "__main__":
     print(f"Starting server on port {PORT}")
