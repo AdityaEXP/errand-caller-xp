@@ -12,7 +12,7 @@ from tools import get_store_hours
 load_dotenv()
 
 # --- Configuration ---
-PORT = int(os.getenv("PORT", "8080"))
+PORT = int(os.getenv("PORT", "8000"))
 DOMAIN = os.getenv("NGROK_URL") 
 if not DOMAIN:
     raise ValueError("NGROK_URL environment variable not set.")
