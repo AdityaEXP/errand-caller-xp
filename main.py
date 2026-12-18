@@ -3,13 +3,12 @@ import json
 import uvicorn
 import asyncio
 import time
-from google import genai
-from google.genai import types
+from openai import AsyncOpenAI
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.responses import Response
 from fastapi import HTTPException
 from dotenv import load_dotenv
-from tools import get_store_hours
+from history import CallState, add_user, set_model_heard, text_of, turn
 
 import statistics
 
@@ -17,7 +16,7 @@ from xml.sax.saxutils import quoteattr
 from tasks import TASKS
 
 from typing import Literal
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 # Load environment variables from .env file
 load_dotenv()
@@ -25,6 +24,7 @@ load_dotenv()
 # --- Configuration ---
 PORT = int(os.getenv("PORT", "8000"))
 DOMAIN = os.getenv("NGROK_URL") 
+MODEL = os.getenv("MODEL", "gpt-4o-mini")
 
 VOICE = os.getenv("TTS_VOICE", "21m00Tcm4TlvDq8ikWAM-v4")
 
@@ -33,42 +33,81 @@ if not DOMAIN:
 WS_URL = f"wss://{DOMAIN}/ws"
 
 # Updated greeting to reflect the new model
-WELCOME_GREETING = "Hi! I am a voice assistant powered by Twilio and Google Gemini. Ask me anything!"
+WELCOME_GREETING = "Hi! I am a voice assistant powered by Twilio. Ask me anything!"
 
 # System prompt for Gemini
 # Gemini works well with a direct instruction like this.
-SYSTEM_PROMPT = """You are an AI assistant making a phone call on behalf of a customer named {customer_name}.
-You are calling {business_name}. The person you are speaking with works at {business_name}.
-You are NOT the business. You do NOT know the answer to your question. Your job is to ASK and LISTEN.
+SYSTEM_PROMPT = """You are an AI assistant on a phone call, calling {business_name} on behalf of your client, {customer_name}.
+The person you are speaking with works at {business_name}. You are not the business and you are not {customer_name}.
+Your job is to ask, listen, and report back. Never answer your own questions or guess the outcome.
 
-Your goal: {goal}
+GOAL:
+{goal}
 
-Information you may share only if they ask, to verify the customer: {facts}
-Never share anything that is not listed here.
+FACTS ABOUT {customer_name} (share only the one fact you are asked for, one at a time; never share anything not listed):
+{facts}
 
-How to run the call:
-1. You already greeted them and asked if this is {business_name}. When they confirm, briefly say why you are calling.
-2. Ask your question in one or two short sentences.
-3. Listen. If the answer is unclear or incomplete, ask one short follow-up. For example, if something is not ready, ask when it will be.
-4. When you have a clear answer, repeat it back to confirm, thank them, and say goodbye.
+HOW THE CALL GOES:
+1. You already greeted them. If they have confirmed the business name, don't ask again; say why you are calling.
+2. Work through every part of the goal, one short question at a time.
+3. If an answer is unclear or incomplete, ask them to repeat or clarify.
+4. Before ending, make sure every question in the goal was asked. If one of your questions was cut off, ask it again.
+5. Recap what was agreed and what is still pending, thank them, say goodbye, and end with [END].
 
-Rules:
-- Never answer your own question or guess the outcome. Only report what they actually say.
-- If they ask something you do not know, say you will check with {customer_name} and call back.
-- If they put you on hold, say you will wait, then stay quiet.
+RULES:
+- Speak about your client in the third person ("The booking is for {customer_name}"). Never say "my name is {customer_name}".
+- If they offer an alternative that the goal allows, accept it.
+- For anything outside the goal (other times, payments, questions you can't answer), repeat it back and say you'll check with {customer_name}.
+- Confirm details only once, in the final recap. Don't ask "is that correct?" after every answer.
 - If they ask whether you are an AI, say yes.
-- If it is the wrong number, apologise and say goodbye.
+- If they put you on hold, say you'll wait, then stay quiet.
+- If you were interrupted, repeat anything important they missed.
+- Only treat it as a wrong number if they clearly say this is not {business_name}. If a reply is unclear, ask them to repeat it.
+- If it is the wrong number, apologise, say goodbye, and end with [END].
+- If you still can't understand them after two tries, say you'll call back later, say goodbye, and end with [END].
 - Keep every reply to one or two short sentences. This is a phone call.
-- Say numbers and times in words. No symbols, lists or emojis."""
+- Say numbers, times and prices in words (for example "seven thirty", "twenty dollars"). No symbols, lists or emojis.
+- Their words come from speech recognition and may be misspelled. Never correct how they say names or words.
 
-# --- Gemini API Initialization ---
-# Get your Google API key from https://aistudio.google.com/app/apikey
-GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
-if not GOOGLE_API_KEY:
-    raise ValueError("GOOGLE_API_KEY environment variable not set.")
+ENDING:
+- Add [END] only at the very end of your final goodbye message.
+- Never add [END] to a message that asks a question.
+"""
 
-# Initialize the Gemini client with the new SDK
-client = genai.Client(api_key=GOOGLE_API_KEY)
+EXTRACT_PROMPT = """You review the transcript of a phone call an AI agent made to {business_name} on behalf of {customer_name}.
+
+The agent's goal was:
+{goal}
+
+Report the result for {customer_name}.
+
+OUTCOME (pick exactly one):
+- completed: every part of the goal was achieved.
+- partial: some parts were achieved, and nothing needs {customer_name}'s decision.
+- needs_customer: the business offered an alternative, asked for payment, or asked something only {customer_name} can decide or answer.
+- failed: it couldn't be done and nothing was offered (closed, refused, wrong number, no real conversation).
+
+ANSWER:
+- One or two plain sentences, written to {customer_name} (e.g. "Your table for four is booked for Saturday at 7:30 pm.").
+- Include the concrete details that were confirmed: times, dates, prices, names.
+- Mention any part of the goal that was not answered.
+
+FOLLOW_UP:
+- If needs_customer, state the exact decision needed (e.g. "They offered 9 pm instead of 7:30. Accept?").
+- Otherwise null.
+
+STRICT RULES:
+- Report only what the business actually said. Never assume or invent details.
+- Agent lines ending with "[cut off]" were interrupted mid-sentence. Never report partial numbers or details from those lines.
+- If the business never clearly confirmed something, don't report it as confirmed.
+- If anything is waiting on {customer_name}'s approval (a deposit, payment, or alternative), the outcome is needs_customer, even if everything else succeeded. Don't call it booked or done.
+"""
+# --- OpenAI API Initialization ---
+OPENAI_API_KEY = os.getenv("OPEN_AI_API_KEY")
+if not OPENAI_API_KEY:
+    raise ValueError("OPEN_AI_API_KEY environment variable not set.")
+
+client = AsyncOpenAI(api_key=OPENAI_API_KEY)
 
 # Store active chat sessions
 # We will now store Gemini's chat session objects
@@ -76,61 +115,151 @@ sessions = {}
 
 # Create FastAPI app
 app = FastAPI()
-
 class CallResult(BaseModel):
     outcome: Literal["completed", "partial", "needs_customer", "failed"]
-    answer: str               # "Refill is ready, pickup after 5 pm"
-    follow_up: str | None     # "They need the doctor's new prescription"
+    answer: str = Field(description="What happened, written for the customer in one or two sentences.")
+    follow_up: str | None = Field(description="The exact decision or action the customer must take, or null.")
 
-async def extract_result(chat, task):
-    lines = []
-    for turn in chat.get_history():
-        text = "".join(p.text or "" for p in turn.parts)
-        if text:
-            lines.append(f"{'Business' if turn.role == 'user' else 'Agent'}: {text}")
-    transcript = "\n".join(lines)
-
-    resp = await client.aio.models.generate_content(
-        model="gemini-3.5-flash-lite",
-        contents=f"Goal of the call: {task.goal}\n\nTranscript:\n{transcript}\n\n"
-                 "Report what was learned. Use only facts stated in the transcript.",
-        config=types.GenerateContentConfig(
-            response_mime_type="application/json",
-            response_schema=CallResult,
-        ),
+async def extract_result(task, transcript) -> CallResult:
+    resp = await client.with_options(max_retries=3, timeout=30).chat.completions.parse(
+        model=MODEL,
+        messages=[
+            {"role": "system", "content": EXTRACT_PROMPT.format(
+                business_name=task.business,
+                customer_name=task.customer,
+                goal=task.goal,
+            )},
+            {"role": "user", "content": transcript},
+        ],
+        response_format=CallResult,
     )
-    return resp.parsed, transcript      # a CallResult object
+    result = resp.choices[0].message.parsed
+    if result is None:
+        raise ValueError("Model returned no parsed result")
+    return result
 
-async def respond(websocket, chat, prompt, t0, latencies):
+
+async def respond(websocket, state, t0):
     first_token_ms = None
+    should_end = False
+    spoken = []
+    buffer = ""                                   # NEW: holds text that might be part of [END]
+
+    MARKER = "[END]"
+    async def send(text):                         # NEW: one place that speaks text
+        spoken.append(text)
+        await websocket.send_text(json.dumps(
+            {"type": "text", "token": text, "last": False}))
+
+    async def filler_timer():
+        await asyncio.sleep(2)
+        if first_token_ms is None:
+            await websocket.send_text(json.dumps(
+                {"type": "text", "token": "One moment, please. ", "last": False}))
+            print("Filler sent (model slow)")
+
+    filler_task = asyncio.create_task(filler_timer())
+
     try:
-        async for chunk in await chat.send_message_stream(prompt):
-            if not chunk.text:
+        stream = await client.chat.completions.create(
+            model=state.model,
+            messages=[{"role": "system", "content": state.system_prompt}] + state.history,
+            stream=True,
+        )
+
+        async for chunk in stream:
+            if not chunk.choices:                 # NEW: some chunks carry no text
+                continue
+            delta = chunk.choices[0].delta.content
+            if not delta:
                 continue
             if first_token_ms is None:
                 first_token_ms = (time.perf_counter() - t0) * 1000
-                latencies.append(first_token_ms)
-            await websocket.send_text(json.dumps(
-                {"type": "text", "token": chunk.text, "last": False}))
+                state.latencies.append(first_token_ms)
+                filler_task.cancel()
+
+            # NEW: find [END] even when it arrives split across chunks
+            buffer += delta
+            if MARKER in buffer:
+                should_end = True
+                buffer = buffer.replace(MARKER, "")
+
+            cut = buffer.rfind("[")
+            if cut != -1 and MARKER.startswith(buffer[cut:]):
+                to_send, buffer = buffer[:cut], buffer[cut:]   # wait: could be "[EN..."
+            else:
+                to_send, buffer = buffer, ""
+
+            if to_send:
+                await send(to_send)
+
+        # NEW: flush leftovers, but drop a half-finished marker like "[EN"
+        if buffer and not MARKER.startswith(buffer):
+            await send(buffer)
+
         await websocket.send_text(json.dumps({"type": "text", "token": "", "last": True}))
+
+        reply = "".join(spoken).strip()
+        state.history.append(turn("assistant", reply))    # saved only if the reply finished
+        print(f"Agent: {reply}")
         total_ms = (time.perf_counter() - t0) * 1000
         print(f"Latency: first token {first_token_ms or 0:.0f} ms | full reply {total_ms:.0f} ms")
-    except asyncio.CancelledError:
-        print("Response generation was cancelled.")
-        raise
 
+        if should_end and reply.endswith("?"):   # NEW: never hang up on a question
+            print("Ignored [END] on a question")
+            should_end = False
+
+        if should_end:
+            await asyncio.sleep(3)
+            await websocket.send_text(json.dumps({"type": "end"}))
+            print("Sent end: agent hung up")
+
+    except asyncio.CancelledError:
+        print("Reply cancelled")
+        raise
     except Exception as e:
         print(f"Error during response generation: {e}")
         try:
             await websocket.send_text(json.dumps({
                 "type": "text",
                 "token": "Sorry, I had a small glitch. Could you say that again?",
-                "last": True,
-            }))
-        except Exception as send_error:
-            print(f"Error sending error message over WebSocket: {send_error}")
-            # possible user hung up, so we can't send a message back. Just log and continue.
+                "last": True}))
+        except Exception:
+            pass
+    finally:
+        filler_task.cancel()
 
+async def finish_call(state):
+    if state.latencies:
+        print(f"Call summary: {len(state.latencies)} turns | "
+              f"median first token {statistics.median(state.latencies):.0f} ms | "
+              f"worst {max(state.latencies):.0f} ms")
+
+    if not state.history:
+        state.task.status = "no_conversation"
+        print(f"Task {state.task.id}: no conversation")
+        return
+
+    lines = []
+    for i, m in enumerate(state.history):
+        who = "Agent" if m["role"] == "assistant" else "Business"
+        cut = " [cut off]" if i in state.cut_off else ""
+        lines.append(f"{who}: {m['content']}{cut}")
+    transcript = "\n".join(lines)
+
+    record = {"task_id": state.task.id, "call_sid": state.call_sid, "transcript": transcript}
+    try:
+        result = await extract_result(state.task, transcript)
+        state.task.status = "done" if result.outcome == "completed" else result.outcome
+        state.task.result = result.answer
+        record.update(result.model_dump())
+        print(f"Task {state.task.id} → {state.task.status}: {state.task.result}")
+    except Exception as e:
+        record["extraction_error"] = str(e)   # the transcript is still saved
+        print(f"Extraction failed for task {state.task.id}: {e}")
+
+    with open("results.jsonl", "a", encoding="utf-8") as f:
+        f.write(json.dumps(record) + "\n")
 
 @app.post("/twiml")
 async def twiml_endpoint():
@@ -147,7 +276,7 @@ async def twiml_endpoint():
     return Response(content=xml_response, media_type="text/xml")
 
 @app.post("/twiml/outbound")
-async def twiml_outbound(task_id: int):           # reads ?task_id=1 automatically
+async def twiml_outbound(task_id: int):  
     task = TASKS.get(task_id)
     if task is None:
         raise HTTPException(status_code=404, detail="Task not found")
@@ -165,102 +294,119 @@ async def twiml_outbound(task_id: int):           # reads ?task_id=1 automatical
 </Response>"""
     return Response(content=xml, media_type="text/xml")
 
+
+def start_call(message) -> CallState | None:
+    """Build call state from Twilio's setup message, or return None if there's no valid task."""
+    params = message.get("customParameters") or {}
+    raw_id = params.get("task_id", "")
+    task = TASKS.get(int(raw_id)) if raw_id.isdigit() else None
+
+    if task is None:
+        print(f"Setup without a valid task_id ({raw_id!r}). Ending call.")
+        return None
+
+    state = CallState(
+        call_sid=message["callSid"],
+        task=task,
+        system_prompt=SYSTEM_PROMPT.format(
+            business_name=task.business,
+            customer_name=task.customer,
+            goal=task.goal,
+            facts=task.facts,
+        ),
+    )
+    sessions[state.call_sid] = state
+    task.status = "calling"
+    print(f"Outbound call {state.call_sid} for task {task.id}: {task.business}")
+    return state
+
 @app.websocket("/ws")
 async def websocket_endpoint(websocket: WebSocket):
-    """WebSocket endpoint for real-time communication"""
+    """One WebSocket = one call. Routes Twilio's messages to the right handler."""
     await websocket.accept()
-    call_sid = None
-    reply_task = None
-
-    task_id = None
-    task = None
-
-    latencies = []
+    state: CallState | None = None
+    reply_task: asyncio.Task | None = None
 
     def cancel_reply():
         if reply_task and not reply_task.done():
             reply_task.cancel()
-    
+
     try:
         while True:
-            data = await websocket.receive_text()
-            message = json.loads(data)
+            message = json.loads(await websocket.receive_text())
+            kind = message["type"]
 
-            print(f"Received message: {message['type']}")
-            
-            
-            if message["type"] == "setup":
-                params = message.get("customParameters") or {}   # {} for inbound calls
-    
-                if not params:
-                    # ignore inbound calls without customParameters (e.g., from Twilio's test console)
-                    print("Warning: Received message without customParameters. Ignoring.")
+            if kind == "setup":
+                state = start_call(message)
+                if state is None:
+                    await websocket.send_text(json.dumps({"type": "end"}))
                     break
-    
-                task_id = int(params.get("task_id"))  
-                task = TASKS.get(task_id) if task_id else None
-    
-                call_sid = message["callSid"]
-                print(f"Setup for call: {call_sid}")
-                # Start a new chat session for this call using the new SDK
-                sessions[call_sid] = client.aio.chats.create(
-                    model="gemini-3.5-flash-lite",
-                    config=types.GenerateContentConfig(
-                        system_instruction=SYSTEM_PROMPT.format(
-                            business_name=TASKS[task_id].business,
-                            customer_name=TASKS[task_id].customer,
-                            goal=TASKS[task_id].goal,
-                            facts=TASKS[task_id].facts,
-                        ),
-                        # tools=[get_store_hours],
-                    ),
-                )
-                
-            elif message["type"] == "prompt":
-                if not call_sid or call_sid not in sessions:
-                    print(f"Error: Received prompt for unknown call_sid {call_sid}")
-                    continue
 
-                user_prompt = message["voicePrompt"]
-                print(f"Processing prompt: {user_prompt}")
-                
-                chat_session = sessions[call_sid]
+            elif kind == "prompt" and state:
+                t0 = time.perf_counter()
+                print(f"Business: {message['voicePrompt']}")
+                cancel_reply()                                   # a new prompt replaces any old reply
+                add_user(state, message["voicePrompt"])
+                reply_task = asyncio.create_task(respond(websocket, state, t0))
 
-                cancel_reply()     # a new prompt replaces any old reply
-                t0 = time.perf_counter()   # first line in the prompt branch
-                reply_task = asyncio.create_task(
-                    respond(websocket, chat_session, user_prompt, t0, latencies))
-                
-                print("Reply complete")
-
-            elif message["type"] == "interrupt":
-                print(f"Handling interruption for call {call_sid}.")
+            elif kind == "interrupt" and state:
                 cancel_reply()
-                
+                heard = message.get("utteranceUntilInterrupt", "")
+                set_model_heard(state, heard)
+                print(f"Interrupted. Business heard: {heard!r}")
+            elif kind == "error":
+                print(f"Twilio error: {message.get('description')}")
             else:
-                print(f"Unknown message type received: {message['type']}")
-                
+                print(f"Unhandled message: {kind}")
+
     except WebSocketDisconnect:
-        print(f"WebSocket connection closed for call {call_sid}")
+        print(f"Call ended: {state.call_sid if state else 'before setup'}")
     finally:
         cancel_reply()
-        chat = sessions.pop(call_sid, None)
+        if state:
+            sessions.pop(state.call_sid, None)
+            await finish_call(state)
 
-        if task and chat:
-            try:
-                result, transcript = await extract_result(chat, task)
-                task.status = "done" if result.outcome == "completed" else result.outcome
-                task.result = result.answer
-                print(f"Task {task.id} → {task.status}: {task.result}")
-                with open("results.jsonl", "a", encoding="utf-8") as f:
-                    f.write(json.dumps({"task_id": task.id, "call_sid": call_sid,
-                                        **result.model_dump(), "transcript": transcript}) + "\n")
-            except Exception as e:
-                print(f"Result extraction failed for task {task.id}: {e}")
 
-        if latencies:
-            s = sorted(latencies)
-            print(f"Call summary: {len(s)} turns | median first token {statistics.median(latencies):.0f} ms | worst {s[-1]:.0f} ms")
+# testing call
+from twilio.jwt.access_token import AccessToken
+from twilio.jwt.access_token.grants import VoiceGrant
+from fastapi.responses import HTMLResponse
+
+@app.get("/token")
+def token():
+    t = AccessToken(
+        os.environ["TWILIO_ACCOUNT_SID"],
+        os.environ["TWILIO_API_KEY"],
+        os.environ["TWILIO_API_SECRET"],
+        identity="aditya",
+        ttl=3600,
+    )
+    t.add_grant(VoiceGrant(incoming_allow=True))
+    return {"token": t.to_jwt()}
+
+@app.get("/phone", response_class=HTMLResponse)
+def phone():
+    return """
+<button id="start">Start phone</button>
+<p id="status">off</p>
+<script src="https://cdn.jsdelivr.net/npm/@twilio/voice-sdk@2/dist/twilio.min.js"></script>
+<script>
+const status = t => document.getElementById("status").textContent = t;
+document.getElementById("start").onclick = async () => {
+  const { token } = await (await fetch("/token")).json();
+  const device = new Twilio.Device(token, { codecPreferences: ["opus", "pcmu"] });
+  device.on("registered", () => status("Ready, waiting for calls"));
+  device.on("error", e => status("Error: " + e.message));
+  device.on("incoming", call => {
+    status("Call connected");
+    call.accept();
+    call.on("disconnect", () => status("Call ended, ready"));
+  });
+  await device.register();
+};
+</script>"""
+
 
 if __name__ == "__main__":
     print(f"Starting server on port {PORT}")
