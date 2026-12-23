@@ -13,10 +13,16 @@ from history import CallState, add_user, set_model_heard, text_of, turn
 import statistics
 
 from xml.sax.saxutils import quoteattr
-from tasks import TASKS
 
 from typing import Literal
 from pydantic import BaseModel, Field
+
+from contextlib import asynccontextmanager
+import db
+
+from twilio.rest import Client
+twilio_client = Client(os.environ["TWILIO_ACCOUNT_SID"], os.environ["TWILIO_AUTH_TOKEN"])
+
 
 # Load environment variables from .env file
 load_dotenv()
@@ -68,6 +74,7 @@ RULES:
 - Keep every reply to one or two short sentences. This is a phone call.
 - Say numbers, times and prices in words (for example "seven thirty", "twenty dollars"). No symbols, lists or emojis.
 - Their words come from speech recognition and may be misspelled. Never correct how they say names or words.
+- Only ask about what the goal asks you to find out. Rules in the goal about what to refuse or check (like deposits or payments) apply only if they bring it up. Never raise those topics yourself.
 
 ENDING:
 - Add [END] only at the very end of your final goodbye message.
@@ -114,7 +121,14 @@ client = AsyncOpenAI(api_key=OPENAI_API_KEY)
 sessions = {}
 
 # Create FastAPI app
-app = FastAPI()
+
+@asynccontextmanager
+async def lifespan(app):
+    await db.connect()
+    yield
+    await db.close()
+
+app = FastAPI(lifespan=lifespan)
 class CallResult(BaseModel):
     outcome: Literal["completed", "partial", "needs_customer", "failed"]
     answer: str = Field(description="What happened, written for the customer in one or two sentences.")
@@ -254,12 +268,25 @@ async def finish_call(state):
         state.task.result = result.answer
         record.update(result.model_dump())
         print(f"Task {state.task.id} → {state.task.status}: {state.task.result}")
+
+        await db.update_task(state.task.id, {
+            "status": result.outcome,
+            "result": result.model_dump(),
+            "last_call_sid": state.call_sid,
+        })
+        
     except Exception as e:
         record["extraction_error"] = str(e)   # the transcript is still saved
         print(f"Extraction failed for task {state.task.id}: {e}")
 
-    with open("results.jsonl", "a", encoding="utf-8") as f:
-        f.write(json.dumps(record) + "\n")
+    # with open("results.jsonl", "a", encoding="utf-8") as f:
+    #     f.write(json.dumps(record) + "\n")
+
+    try:
+        await db.save_call(state.call_sid, record)
+        print(f"Saved call {state.call_sid}")
+    except Exception as e:
+        print(f"Call save failed ({e})")
 
 @app.post("/twiml")
 async def twiml_endpoint():
@@ -277,7 +304,7 @@ async def twiml_endpoint():
 
 @app.post("/twiml/outbound")
 async def twiml_outbound(task_id: int):  
-    task = TASKS.get(task_id)
+    task = await db.get_task(task_id)
     if task is None:
         raise HTTPException(status_code=404, detail="Task not found")
 
@@ -304,27 +331,25 @@ async def call_status(request: Request, task_id: int):
     duration = int(form.get("CallDuration", 0) or 0)
     print(f"Call {call_sid} status: {status} ({duration}s)")
 
-    task = TASKS.get(task_id)
+    task = await db.get_task(task_id)
     if task and status != "completed":         # completed calls are already saved by finish_call
-        task.status = status.replace("-", "_")  # e.g. "no_answer"
-        record = {
-            "call_sid": call_sid,
-            "task_id": task_id,
-            "status": task.status,
-            "duration_s": duration,
-            "created_at": datetime.now(timezone.utc).isoformat(),
-        }
-        with open("results.jsonl", "a", encoding="utf-8") as f:
-            f.write(json.dumps(record) + "\n")
+        await db.update_task(task_id, {"status": status.replace("-", "_")})  # e.g. "no_answer"
+
+
+    await db.save_call(call_sid, {
+        "task_id": task_id,
+        "call_status": status,          # separate field, so it doesn't overwrite finish_call's data
+        "duration_s": duration,
+    })
 
     return Response(status_code=204)
 
 
-def start_call(message) -> CallState | None:
+async def start_call(message) -> CallState | None:
     """Build call state from Twilio's setup message, or return None if there's no valid task."""
     params = message.get("customParameters") or {}
-    raw_id = params.get("task_id", "")
-    task = TASKS.get(int(raw_id)) if raw_id.isdigit() else None
+    raw_id = str(params.get("task_id", ""))
+    task = await db.get_task(int(raw_id)) if raw_id.isdigit() else None
 
     if task is None:
         print(f"Setup without a valid task_id ({raw_id!r}). Ending call.")
@@ -341,7 +366,7 @@ def start_call(message) -> CallState | None:
         ),
     )
     sessions[state.call_sid] = state
-    task.status = "calling"
+    await db.update_task(task.id, {"status": "calling"})
     print(f"Outbound call {state.call_sid} for task {task.id}: {task.business}")
     return state
 
@@ -362,7 +387,7 @@ async def websocket_endpoint(websocket: WebSocket):
             kind = message["type"]
 
             if kind == "setup":
-                state = start_call(message)
+                state = await start_call(message)
                 if state is None:
                     await websocket.send_text(json.dumps({"type": "end"}))
                     break
@@ -425,6 +450,8 @@ document.getElementById("start").onclick = async () => {
   device.on("error", e => status("Error: " + e.message));
   device.on("incoming", call => {
     status("Call connected");
+    //prompt("Incoming call from " + call.parameters.From + ". Accept?");
+
     call.accept();
     call.on("disconnect", () => status("Call ended, ready"));
   });
@@ -432,6 +459,23 @@ document.getElementById("start").onclick = async () => {
 };
 </script>"""
 
+@app.post("/tasks/{task_id}/call")
+async def call_task(task_id: int):
+    task = await db.get_task(task_id)
+    if task is None:
+        return Response(status_code=404)
+    call = await asyncio.to_thread(
+        twilio_client.calls.create,
+        to=task.number,
+        from_="+16672260377",
+        url=f"https://{DOMAIN}/twiml/outbound?task_id={task_id}",
+        status_callback=f"https://{DOMAIN}/call-status?task_id={task_id}",
+        status_callback_event=["completed"],
+        timeout=25,
+        time_limit=180,
+    )
+    await db.update_task(task_id, {"last_call_sid": call.sid})
+    return {"call_sid": call.sid}
 
 if __name__ == "__main__":
     print(f"Starting server on port {PORT}")
