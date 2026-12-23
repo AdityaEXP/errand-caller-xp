@@ -5,7 +5,7 @@ import asyncio
 import time
 from openai import AsyncOpenAI
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
-from fastapi.responses import Response
+from fastapi import Request, Response
 from fastapi import HTTPException
 from dotenv import load_dotenv
 from history import CallState, add_user, set_model_heard, text_of, turn
@@ -293,6 +293,31 @@ async def twiml_outbound(task_id: int):
   </Connect>
 </Response>"""
     return Response(content=xml, media_type="text/xml")
+
+
+from datetime import datetime, timezone
+@app.post("/call-status")
+async def call_status(request: Request, task_id: int):
+    form = await request.form()
+    status = form.get("CallStatus")            # completed, no-answer, busy, failed, canceled
+    call_sid = form.get("CallSid")
+    duration = int(form.get("CallDuration", 0) or 0)
+    print(f"Call {call_sid} status: {status} ({duration}s)")
+
+    task = TASKS.get(task_id)
+    if task and status != "completed":         # completed calls are already saved by finish_call
+        task.status = status.replace("-", "_")  # e.g. "no_answer"
+        record = {
+            "call_sid": call_sid,
+            "task_id": task_id,
+            "status": task.status,
+            "duration_s": duration,
+            "created_at": datetime.now(timezone.utc).isoformat(),
+        }
+        with open("results.jsonl", "a", encoding="utf-8") as f:
+            f.write(json.dumps(record) + "\n")
+
+    return Response(status_code=204)
 
 
 def start_call(message) -> CallState | None:
