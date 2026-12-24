@@ -1,83 +1,111 @@
-# AI Voice Assistant with Twilio and Google Gemini (Python)
+# AI calling agent with Twilio ConversationRelay and OpenAI (Python)
 
-This project creates a AI voice assistant that uses [Twilio Voice](https://www.twilio.com/en-us/voice) and [ConversationRelay](https://www.twilio.com/en-us/products/conversational-ai/conversationrelay), and the [Google Gemini API](https://ai.google.dev/) to engage in two-way conversations over a phone call.
+An AI agent that phones a business for a customer and gets an errand done: book a table, ask whether a prescription is ready, check store hours, cancel an appointment. When the call ends, it writes a short report for the customer: did it work, what was the answer, and is there anything the customer still has to decide.
 
-## Overview
+It uses [Twilio Voice](https://www.twilio.com/en-us/voice) with [ConversationRelay](https://www.twilio.com/docs/voice/conversationrelay) for speech recognition and text-to-speech, [OpenAI](https://platform.openai.com/) for the conversation and the report, [FastAPI](https://fastapi.tiangolo.com/) for the server, and [Neon](https://neon.tech/) Postgres for tasks and call records.
 
-This application allows users to call a Twilio number and interact with an AI assistant powered by Google's `gemini-2.5-flash` model. The assistant will respond to user queries in natural, spoken language.
+## How it works
+
+1. A **task** in the database says who the customer is, which business to call, the goal ("Book a table for 4 on Saturday at 7:30 pm, anything from 7:00 to 8:30 is fine, also ask about vegetarian mains"), and the facts the agent may share (booking name, callback number).
+2. `POST /tasks/{id}/call` dials the business through Twilio.
+3. When the business answers, Twilio fetches `/twiml/outbound`. The agent greets them ("Hi, I'm an AI assistant calling on behalf of Aditya. Is this Bella Notte Trattoria?") and Twilio opens a WebSocket to `/ws`, passing the task id.
+4. Twilio turns what the business says into text and sends it over the WebSocket. The server streams it to the OpenAI conversation model and sends the reply back word by word, which Twilio speaks with ElevenLabs voices.
+5. The agent works through the goal: it asks every question, books when the goal says to, and doesn't agree to anything the goal doesn't allow (a different time, a deposit). It says it will check with the customer instead. At the end it recaps and asks "Is that right?", and it hangs up only once the business confirms.
+6. If the business talks over the agent, the server keeps only the part of the reply they actually heard. If the model takes more than 2 seconds to start, the agent says "One moment, please."
+7. After the call, a second model reads the transcript and writes the report: an outcome (`completed`, `partial`, `needs_customer` or `failed`), a short answer for the customer, and any follow-up the customer needs to decide. The transcript and report are saved to `calls`, and the task gets its result.
+8. Twilio's status callback (`/call-status`) records calls that were never answered: `no_answer`, `busy`, `failed`.
+
+## Evaluation
+
+We tested the agent on 30 simulated calls across 19 scenarios: everyday tasks (bookings, store hours, cancellations, being put on hold) and edge cases (a wrong party size, an offer the customer didn't allow, a business that refuses to talk to an AI). A script plays the business over the real `/ws` endpoint, so the server, prompts, models and database are all real. Only the phone audio is simulated.
+
+With gpt-4o for both the conversation and the report, all 30 reports were correct when checked by hand against their transcripts. The median time to the agent's first word was 713 ms, and the AI cost about 1.8 cents a call.
+
+- Results page with charts and transcripts: https://claude.ai/artifact/VKv5bYx8nzALYdfpce7YRs
+- The scenarios, the runner and the saved results: [`evals/`](evals/README.md)
 
 ## Prerequisites
 
-- [Python 3.10+](https://www.python.org/downloads/)
-- A Twilio Account: Sign up for a [free trial here](https://twil.io/try-twilio).
-- A Twilio Number with Voice Capabilities: [Instructions to purchase a number](https://support.twilio.com/hc/en-us/articles/223180928-How-to-Buy-a-Twilio-Phone-Number).
-- A Google AI API Key: Visit [Google AI Studio here](https://aistudio.google.com/) to generate a key for free.
+- Python 3.10+
+- A Twilio account with a voice-capable phone number. To use the browser test phone, you also need a Twilio API key and secret.
+- An OpenAI API key
+- A Neon (or any Postgres) database
+- [ngrok](https://ngrok.com/) or another way to expose your local server to the internet
 
-## Installation
+## Setup
 
-1. Clone this repository:
+1. Install the dependencies, ideally in a virtual environment:
 
-    ``` bash
-    git clone https://github.com/rishabkumar7/twilio-cr-gemini-python
-    cd twilio-cr-gemini-python
-    ```
-
-2. Install the required dependencies. It's recommended to use a virtual environment.
-
-    ``` bash
+    ```bash
     pip install -r requirements.txt
     ```
 
-3. Configure your environment variables by creating a .env file in the root of your project:
+2. Copy `.env.example` to `.env` and fill it in:
 
-    - You can copy the example: cp .env.example .env (if you have one) or create it manually.
-    - Add your keys to the .env file:
+    | Variable | What it is |
+    |---|---|
+    | `OPEN_AI_API_KEY` | Your OpenAI API key |
+    | `DATABASE_URL` | Postgres connection string (Neon's works as is) |
+    | `NGROK_URL` | Your public domain, without `https://` |
+    | `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` | From the Twilio console |
+    | `TWILIO_API_KEY`, `TWILIO_API_SECRET` | Only for the browser test phone |
+    | `MODEL` | Conversation model. Defaults to `gpt-4o-mini`. The evaluation used `gpt-4o`, which made far fewer mistakes. |
+    | `EXTRACT_MODEL` | Model that writes the report. Defaults to `gpt-4o`. |
+    | `TTS_VOICE`, `PORT` | Optional: the ElevenLabs voice and the server port (default 8000) |
 
-        ``` bash
-        # .env file
-        GOOGLE_API_KEY="YOUR_GOOGLE_AI_API_KEY_HERE"
-        NGROK_URL="your-ngrok-forwarding-url.ngrok-free.app"
-        ```
+3. Set your Twilio number in `TWILIO_NUMBER` in `app/config.py`. Calls are placed from it.
 
-## Usage
+4. Create the tables and a sample task:
 
-1. Start [ngrok](https://ngrok.com/) to expose your local server to the internet on port 8080:
-
-    ``` bash
-    ngrok http 8080
+    ```bash
+    python seed.py
     ```
 
-2. Copy the `https://` forwarding URL from your ngrok terminal and update the NGROK_URL in your `.env` file with the domain part (e.g., your-ngrok-forwarding-url.ngrok-free.app).
-3. Run the application:
+    This runs `schema.sql` (safe to run more than once) and adds a restaurant-booking task, printing its id. The sample contact's number is `client:aditya`, which rings the browser test phone instead of a real phone.
 
-    ``` bash
-    python main.py
+## Running a call
+
+1. Expose port 8000 and put the domain in `NGROK_URL`:
+
+    ```bash
+    ngrok http 8000
     ```
 
-4. Configure your Twilio phone number's voice webhook. In the Twilio console, navigate to your number's settings and under "A CALL COMES IN", set the webhook to your ngrok URL with the `/twiml` endpoint (e.g., https://your-ngrok-forwarding-url.ngrok-free.app/twiml).
-5. Call your Twilio number and start talking to your new Gemini-powered voice assistant!
+2. Start the server:
 
-Try asking: "What time does the Chicago store close on Saturday?" Gemini will
-call the local `get_store_hours` tool and turn its result into a natural spoken
-answer.
+    ```bash
+    python -m app.main
+    ```
 
-## How It Works
+3. To play the business yourself, open `https://<your ngrok domain>/phone` in a browser and click **Start phone**.
 
-1. When a user calls the Twilio number, Twilio makes an HTTP request to the /twiml endpoint.
-2. The application returns TwiML, which instructs Twilio to establish a WebSocket connection to the server at /ws.
-3. Voice input from the user is transcribed by Twilio and sent to the server as JSON messages over the WebSocket.
-4. The server sends the transcribed text to the **Google Gemini API** and gets a response.
-5. When the caller asks about store hours, Gemini calls the Python function in `tools.py` and uses its result to compose the answer.
-6. The AI-generated text response is sent back to Twilio through the WebSocket.
-7. Twilio's built-in Text-to-Speech (TTS) engine converts the text to audio and plays it for the user.
-8. The conversation continues until the call is disconnected.
+4. Place the call:
 
-## Project Structure
+    ```bash
+    curl -X POST https://<your ngrok domain>/tasks/<task id>/call
+    ```
 
-- `main.py`: The main application file containing the FastAPI server, WebSocket handler, and **Google Gemini integration**.
+    The browser phone picks up and the agent starts talking. To call a real business, give the task's contact a real number in E.164 format (`+15551234567`). A Twilio trial account can only call verified numbers.
 
-- `tools.py`: Local business functions that Gemini can call, including the sample store-hours lookup.
+5. When you hang up, the server log shows the outcome and report. Both are saved in the `calls` and `tasks` tables.
 
-- `requirements.txt`: A file listing the Python dependencies.
+## Project structure
 
-- `.env`: A file for storing environment variables like your `GOOGLE_API_KEY` and `NGROK_URL`.
+- `app/main.py`: Creates the FastAPI app, connects to the database on startup and includes the routers. Run it with `python -m app.main`.
+- `app/config.py`: Loads `.env` and holds every setting.
+- `app/db.py`: The Postgres connection pool and all database functions.
+- `app/models.py`: The `Task` and `CallResult` models.
+- `app/prompts.py`: The agent's system prompt and the report prompt.
+- `app/llm.py`: The OpenAI client and report writing.
+- `app/calls/ws.py`: The `/ws` WebSocket: streaming replies, interruptions, the filler, ending the call and saving the report.
+- `app/calls/routes.py`: TwiML for outbound calls, the status callback, and `POST /tasks/{id}/call`.
+- `app/calls/placer.py`: Dials through Twilio.
+- `app/calls/state.py`: Per-call conversation history.
+- `app/dev/phone.py`: The `/phone` browser test phone and its `/token` endpoint.
+- `evals/`: The simulated-call test suite and its saved results (see [`evals/README.md`](evals/README.md)).
+- `schema.sql`, `seed.py`: The database schema, and a script that creates it and adds a sample task.
+
+## Limits
+
+- Calls are placed one at a time by hand. `db.claim_due_task` exists for a scheduler that retries tasks, but nothing calls it yet.
+- `/twiml` (inbound calls) is left over from the original template. Inbound calls carry no task, so `/ws` ends them right away.

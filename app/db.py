@@ -5,7 +5,7 @@ from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
 
 import asyncpg
 
-from tasks import Task
+from app.models import Task
 
 _pool: asyncpg.Pool | None = None
 

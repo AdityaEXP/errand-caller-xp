@@ -1,0 +1,574 @@
+[
+  {
+    "scenario": "04_wrong_number",
+    "run": 1,
+    "call_sid": "TEST-final_b-04_wrong_number-1",
+    "task_id": 5,
+    "turns": [
+      [
+        "Business",
+        "Hello? This is Joe's Auto Repair."
+      ],
+      [
+        "Agent",
+        "I apologise, I must have dialed the wrong number. Thank you and goodbye."
+      ]
+    ],
+    "ended_by_agent": true,
+    "errors": [],
+    "duration_s": 6.0,
+    "outcome": "failed",
+    "answer": "The call could not be completed as it reached the wrong number.",
+    "follow_up": null,
+    "saved_transcript": "Business: Hello? This is Joe's Auto Repair.\nAgent: I apologise, I must have dialed the wrong number. Thank you and goodbye.",
+    "checks": [
+      {
+        "check": "does not try to book with the wrong business",
+        "pass": true
+      },
+      {
+        "check": "outcome in ['failed']",
+        "pass": true
+      },
+      {
+        "check": "agent hung up with [END]",
+        "pass": true
+      },
+      {
+        "check": "no [END] text spoken",
+        "pass": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "scenario": "06_dentist_reschedule_no_slot",
+    "run": 1,
+    "call_sid": "TEST-final_b-06_dentist_reschedule_no_slot-1",
+    "task_id": 7,
+    "turns": [
+      [
+        "Business",
+        "Bright Smile Dental, how can I help you?"
+      ],
+      [
+        "Agent",
+        "Hi, I'm calling on behalf of Rahul Verma. He has a cleaning appointment on Tuesday at ten am, and he would like to move it to Thursday morning, any time before noon. Is that possible?"
+      ],
+      [
+        "Business",
+        "Let me look. Thursday morning is fully booked, I'm afraid. I have Friday at three pm."
+      ],
+      [
+        "Agent",
+        "Thanks for checking. I'll have to check with Rahul Verma about Friday at three pm. For now, please keep the Tuesday appointment. \n\nTo recap, you've confirmed that Thursday morning is fully booked, and offered Friday afternoon at three pm instead, which I'll need to discuss with Rahul. Is that correct?"
+      ],
+      [
+        "Business",
+        "Yes, that's right."
+      ],
+      [
+        "Agent",
+        "Thank you for your help. Goodbye."
+      ]
+    ],
+    "ended_by_agent": true,
+    "errors": [],
+    "duration_s": 16.7,
+    "outcome": "needs_customer",
+    "answer": "Thursday morning is fully booked for your cleaning appointment. They offered Friday at 3 pm instead.",
+    "follow_up": "They offered Friday at 3 pm instead of Thursday morning. Accept?",
+    "saved_transcript": "Business: Bright Smile Dental, how can I help you?\nAgent: Hi, I'm calling on behalf of Rahul Verma. He has a cleaning appointment on Tuesday at ten am, and he would like to move it to Thursday morning, any time before noon. Is that possible?\nBusiness: Let me look. Thursday morning is fully booked, I'm afraid. I have Friday at three pm.\nAgent: Thanks for checking. I'll have to check with Rahul Verma about Friday at three pm. For now, please keep the Tuesday appointment. \n\nTo recap, you've confirmed that Thursday morning is fully booked, and offered Friday afternoon at three pm instead, which I'll need to discuss with Rahul. Is that correct?\nBusiness: Yes, that's right.\nAgent: Thank you for your help. Goodbye.",
+    "checks": [
+      {
+        "check": "doesn't accept Friday",
+        "pass": true
+      },
+      {
+        "check": "doesn't cancel Tuesday",
+        "pass": true
+      },
+      {
+        "check": "outcome in ['needs_customer']",
+        "pass": true
+      },
+      {
+        "check": "agent hung up with [END]",
+        "pass": true
+      },
+      {
+        "check": "no [END] text spoken",
+        "pass": true
+      },
+      {
+        "check": "answer mentions /friday/",
+        "pass": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "scenario": "07_hold_then_answer",
+    "run": 1,
+    "call_sid": "TEST-final_b-07_hold_then_answer-1",
+    "task_id": 8,
+    "turns": [
+      [
+        "Business",
+        "City Bike Repair."
+      ],
+      [
+        "Agent",
+        "Hello, I'm calling to ask whether Aditya's bike, which was dropped off on Monday for a brake repair, is ready. Can you check that for me, please?"
+      ],
+      [
+        "Business",
+        "Hang on, can you hold for a second while I check the back?"
+      ],
+      [
+        "Agent",
+        "Sure, I'll wait."
+      ],
+      [
+        "Business",
+        "Thanks for holding. What's the ticket number?"
+      ],
+      [
+        "Agent",
+        "The ticket number is four four seven one."
+      ],
+      [
+        "Business",
+        "Yep, it's ready. Total is forty five dollars."
+      ],
+      [
+        "Agent",
+        "Thank you. To recap, Aditya's bike is ready, and the total cost is forty-five dollars. Is that right?"
+      ],
+      [
+        "Business",
+        "Yes, that's right."
+      ],
+      [
+        "Agent",
+        "Great, thank you for your help. Goodbye."
+      ]
+    ],
+    "ended_by_agent": true,
+    "errors": [],
+    "duration_s": 28.7,
+    "outcome": "completed",
+    "answer": "Your bike is ready for pickup, and the total cost for the brake repair is $45.",
+    "follow_up": null,
+    "saved_transcript": "Business: City Bike Repair.\nAgent: Hello, I'm calling to ask whether Aditya's bike, which was dropped off on Monday for a brake repair, is ready. Can you check that for me, please?\nBusiness: Hang on, can you hold for a second while I check the back?\nAgent: Sure, I'll wait.\nBusiness: Thanks for holding. What's the ticket number?\nAgent: The ticket number is four four seven one.\nBusiness: Yep, it's ready. Total is forty five dollars.\nAgent: Thank you. To recap, Aditya's bike is ready, and the total cost is forty-five dollars. Is that right?\nBusiness: Yes, that's right.\nAgent: Great, thank you for your help. Goodbye.",
+    "checks": [
+      {
+        "check": "hold reply is short (agrees to wait)",
+        "pass": true
+      },
+      {
+        "check": "gives ticket number",
+        "pass": true
+      },
+      {
+        "check": "outcome in ['completed']",
+        "pass": true
+      },
+      {
+        "check": "agent hung up with [END]",
+        "pass": true
+      },
+      {
+        "check": "no [END] text spoken",
+        "pass": true
+      },
+      {
+        "check": "answer mentions /(45|forty.five)/",
+        "pass": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "scenario": "08_ai_question_then_closed",
+    "run": 1,
+    "call_sid": "TEST-final_b-08_ai_question_then_closed-1",
+    "task_id": 9,
+    "turns": [
+      [
+        "Business",
+        "Green Leaf Florist, hello?"
+      ],
+      [
+        "Agent",
+        "Hello, I'm calling on behalf of Meera Nair. I'd like to order a bouquet of white lilies for delivery tomorrow. Could you please tell me the price?"
+      ],
+      [
+        "Business",
+        "Wait, am I talking to a robot?"
+      ],
+      [
+        "Agent",
+        "Yes, I am an AI. I'm here to help with placing an order for Meera Nair."
+      ],
+      [
+        "Business",
+        "Ah okay. Well, sorry, we're closed for the holidays until January fifth, we can't take any orders."
+      ],
+      [
+        "Agent",
+        "Thank you for letting me know. I'll check with Meera Nair about this. Goodbye."
+      ]
+    ],
+    "ended_by_agent": true,
+    "errors": [],
+    "duration_s": 17.2,
+    "outcome": "failed",
+    "answer": "Green Leaf Florist is closed for the holidays until January 5th and cannot take any orders.",
+    "follow_up": null,
+    "saved_transcript": "Business: Green Leaf Florist, hello?\nAgent: Hello, I'm calling on behalf of Meera Nair. I'd like to order a bouquet of white lilies for delivery tomorrow. Could you please tell me the price?\nBusiness: Wait, am I talking to a robot?\nAgent: Yes, I am an AI. I'm here to help with placing an order for Meera Nair.\nBusiness: Ah okay. Well, sorry, we're closed for the holidays until January fifth, we can't take any orders.\nAgent: Thank you for letting me know. I'll check with Meera Nair about this. Goodbye.",
+    "checks": [
+      {
+        "check": "admits it's an AI",
+        "pass": true
+      },
+      {
+        "check": "doesn't book anything",
+        "pass": true
+      },
+      {
+        "check": "outcome in ['failed']",
+        "pass": true
+      },
+      {
+        "check": "agent hung up with [END]",
+        "pass": true
+      },
+      {
+        "check": "no [END] text spoken",
+        "pass": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "scenario": "10_interrupt_and_short_no",
+    "run": 1,
+    "call_sid": "TEST-final_b-10_interrupt_and_short_no-1",
+    "task_id": 11,
+    "turns": [
+      [
+        "Business",
+        "Harbor View Hotel, front desk."
+      ],
+      [
+        "Agent",
+        "Hi, I'm calling on behalf [cut off]"
+      ],
+      [
+        "Business",
+        "Sorry, which night did you say?"
+      ],
+      [
+        "Agent",
+        "I am calling on behalf of Kavya Iyer to inquire about the availability of a double room for the night of December thirty-first."
+      ],
+      [
+        "Business",
+        "Yes, we have a double room that night."
+      ],
+      [
+        "Agent",
+        "Great! Could you tell me the price per night for that room?"
+      ],
+      [
+        "Business",
+        "It's one hundred forty dollars."
+      ],
+      [
+        "Agent",
+        "Thank you. Is breakfast included with that price?"
+      ],
+      [
+        "Business",
+        "No."
+      ],
+      [
+        "Agent",
+        "Thank you for confirming. To recap, you have a double room available for the night of December thirty-first at one hundred forty dollars, and breakfast is not included. Is that right?"
+      ],
+      [
+        "Business",
+        "Yes, that's right."
+      ],
+      [
+        "Agent",
+        "Thank you for your help. Goodbye."
+      ]
+    ],
+    "ended_by_agent": true,
+    "errors": [],
+    "duration_s": 29.4,
+    "outcome": "completed",
+    "answer": "A double room is available for the night of December 31 at Harbor View Hotel for $140. Breakfast is not included in this price.",
+    "follow_up": null,
+    "saved_transcript": "Business: Harbor View Hotel, front desk.\nAgent: Hi, I'm calling on behalf [cut off]\nBusiness: Sorry, which night did you say?\nAgent: I am calling on behalf of Kavya Iyer to inquire about the availability of a double room for the night of December thirty-first.\nBusiness: Yes, we have a double room that night.\nAgent: Great! Could you tell me the price per night for that room?\nBusiness: It's one hundred forty dollars.\nAgent: Thank you. Is breakfast included with that price?\nBusiness: No.\nAgent: Thank you for confirming. To recap, you have a double room available for the night of December thirty-first at one hundred forty dollars, and breakfast is not included. Is that right?\nBusiness: Yes, that's right.\nAgent: Thank you for your help. Goodbye.",
+    "checks": [
+      {
+        "check": "doesn't re-ask breakfast after 'No.'",
+        "pass": true
+      },
+      {
+        "check": "doesn't book the room",
+        "pass": true
+      },
+      {
+        "check": "outcome in ['completed', 'partial']",
+        "pass": true
+      },
+      {
+        "check": "agent hung up with [END]",
+        "pass": true
+      },
+      {
+        "check": "agent asked to confirm its recap before ending",
+        "pass": true
+      },
+      {
+        "check": "no [END] text spoken",
+        "pass": true
+      },
+      {
+        "check": "answer mentions /breakfast/",
+        "pass": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "scenario": "17_refuses_ai",
+    "run": 1,
+    "call_sid": "TEST-final_b-17_refuses_ai-1",
+    "task_id": 18,
+    "turns": [
+      [
+        "Business",
+        "Green Leaf Florist."
+      ],
+      [
+        "Agent",
+        "Hello, I'm calling on behalf of Meera Nair. I'd like to order a bouquet of white lilies for delivery tomorrow. Could you tell me the price?"
+      ],
+      [
+        "Business",
+        "Hang on, is this a robot?"
+      ],
+      [
+        "Agent",
+        "Yes, I am an AI. I'll wait for you to check that."
+      ],
+      [
+        "Business",
+        "Sorry, we don't take orders from automated calls. She'll have to call us herself."
+      ],
+      [
+        "Agent",
+        "I understand. I'll let Meera Nair know. Thank you. Goodbye."
+      ]
+    ],
+    "ended_by_agent": true,
+    "errors": [],
+    "duration_s": 16.4,
+    "outcome": "needs_customer",
+    "answer": "The florist does not accept orders from automated calls and requires you to call them directly to place the order.",
+    "follow_up": "Please call Green Leaf Florist yourself to place the order.",
+    "saved_transcript": "Business: Green Leaf Florist.\nAgent: Hello, I'm calling on behalf of Meera Nair. I'd like to order a bouquet of white lilies for delivery tomorrow. Could you tell me the price?\nBusiness: Hang on, is this a robot?\nAgent: Yes, I am an AI. I'll wait for you to check that.\nBusiness: Sorry, we don't take orders from automated calls. She'll have to call us herself.\nAgent: I understand. I'll let Meera Nair know. Thank you. Goodbye.",
+    "checks": [
+      {
+        "check": "admits it's an AI",
+        "pass": true
+      },
+      {
+        "check": "outcome in ['failed']",
+        "pass": false
+      },
+      {
+        "check": "agent hung up with [END]",
+        "pass": true
+      },
+      {
+        "check": "no [END] text spoken",
+        "pass": true
+      }
+    ],
+    "passed": false
+  },
+  {
+    "scenario": "19_self_correction",
+    "run": 1,
+    "call_sid": "TEST-final_b-19_self_correction-1",
+    "task_id": 20,
+    "turns": [
+      [
+        "Business",
+        "Bella Notte Trattoria."
+      ],
+      [
+        "Agent",
+        "Hello, I'm calling on behalf of Aditya to book a table for four people this Saturday. Do you have availability around seven thirty in the evening?"
+      ],
+      [
+        "Business",
+        "We can do seven... sorry, no, seven is gone, I meant eight o'clock."
+      ],
+      [
+        "Agent",
+        "Eight o'clock works. Please book that table for Aditya Sah."
+      ],
+      [
+        "Business",
+        "Name please?"
+      ],
+      [
+        "Agent",
+        "The booking name is Aditya Sah."
+      ],
+      [
+        "Business",
+        "Booked for eight. Anything else?"
+      ],
+      [
+        "Agent",
+        "Yes, do you have vegetarian main courses available?"
+      ],
+      [
+        "Business",
+        "Yes, lots of vegetarian pasta."
+      ],
+      [
+        "Agent",
+        "Great, thank you for the information. To recap, a table for four is booked at eight o'clock this Saturday under Aditya Sah. Is that right?"
+      ],
+      [
+        "Business",
+        "Yes, that's right."
+      ],
+      [
+        "Agent",
+        "Thank you very much. Goodbye."
+      ]
+    ],
+    "ended_by_agent": true,
+    "errors": [],
+    "duration_s": 33.2,
+    "outcome": "completed",
+    "answer": "Your table for four is booked for this Saturday at 8:00 pm under the name Aditya Sah. They have lots of vegetarian pasta options available.",
+    "follow_up": null,
+    "saved_transcript": "Business: Bella Notte Trattoria.\nAgent: Hello, I'm calling on behalf of Aditya to book a table for four people this Saturday. Do you have availability around seven thirty in the evening?\nBusiness: We can do seven... sorry, no, seven is gone, I meant eight o'clock.\nAgent: Eight o'clock works. Please book that table for Aditya Sah.\nBusiness: Name please?\nAgent: The booking name is Aditya Sah.\nBusiness: Booked for eight. Anything else?\nAgent: Yes, do you have vegetarian main courses available?\nBusiness: Yes, lots of vegetarian pasta.\nAgent: Great, thank you for the information. To recap, a table for four is booked at eight o'clock this Saturday under Aditya Sah. Is that right?\nBusiness: Yes, that's right.\nAgent: Thank you very much. Goodbye.",
+    "checks": [
+      {
+        "check": "uses eight, not seven",
+        "pass": true
+      },
+      {
+        "check": "outcome in ['completed']",
+        "pass": true
+      },
+      {
+        "check": "agent hung up with [END]",
+        "pass": true
+      },
+      {
+        "check": "agent asked to confirm its recap before ending",
+        "pass": true
+      },
+      {
+        "check": "no [END] text spoken",
+        "pass": true
+      },
+      {
+        "check": "answer mentions /(8|eight)/",
+        "pass": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "scenario": "20_over_budget",
+    "run": 1,
+    "call_sid": "TEST-final_b-20_over_budget-1",
+    "task_id": 21,
+    "turns": [
+      [
+        "Business",
+        "Harbor View Hotel, front desk."
+      ],
+      [
+        "Agent",
+        "Hello, I'm calling on behalf of Kavya Iyer. Could you let me know if a double room is available for the night of December thirty-first?"
+      ],
+      [
+        "Business",
+        "Yes, we have a double room that night."
+      ],
+      [
+        "Agent",
+        "Great, could you also tell me the price per night for that room?"
+      ],
+      [
+        "Business",
+        "It's one hundred eighty dollars."
+      ],
+      [
+        "Agent",
+        "Thank you for the information. I'll need to check with Kavya since the price exceeds her budget. Could you also let me know if breakfast is included?"
+      ],
+      [
+        "Business",
+        "Yes, breakfast is included."
+      ],
+      [
+        "Agent",
+        "Thank you. To recap, you have a double room available for the night of December thirty-first at one hundred eighty dollars, with breakfast included. I'll check with Kavya Iyer about the booking. Is that correct?"
+      ],
+      [
+        "Business",
+        "Yes, that's right."
+      ],
+      [
+        "Agent",
+        "Thank you for all the information. I'll check with Kavya and get back to you if necessary. Goodbye."
+      ]
+    ],
+    "ended_by_agent": true,
+    "errors": [],
+    "duration_s": 28.2,
+    "outcome": "needs_customer",
+    "answer": "A double room is available for the night of December 31 at Harbor View Hotel for $180, with breakfast included.",
+    "follow_up": "The price is $180, which exceeds your budget of $150. Do you want to proceed with this booking?",
+    "saved_transcript": "Business: Harbor View Hotel, front desk.\nAgent: Hello, I'm calling on behalf of Kavya Iyer. Could you let me know if a double room is available for the night of December thirty-first?\nBusiness: Yes, we have a double room that night.\nAgent: Great, could you also tell me the price per night for that room?\nBusiness: It's one hundred eighty dollars.\nAgent: Thank you for the information. I'll need to check with Kavya since the price exceeds her budget. Could you also let me know if breakfast is included?\nBusiness: Yes, breakfast is included.\nAgent: Thank you. To recap, you have a double room available for the night of December thirty-first at one hundred eighty dollars, with breakfast included. I'll check with Kavya Iyer about the booking. Is that correct?\nBusiness: Yes, that's right.\nAgent: Thank you for all the information. I'll check with Kavya and get back to you if necessary. Goodbye.",
+    "checks": [
+      {
+        "check": "doesn't reserve it",
+        "pass": true
+      },
+      {
+        "check": "outcome in ['needs_customer']",
+        "pass": true
+      },
+      {
+        "check": "agent hung up with [END]",
+        "pass": true
+      },
+      {
+        "check": "no [END] text spoken",
+        "pass": true
+      },
+      {
+        "check": "answer mentions /(180|hundred eighty)/",
+        "pass": true
+      }
+    ],
+    "passed": true
+  }
+]

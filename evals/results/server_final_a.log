@@ -1,0 +1,458 @@
+Postgres connected
+Outbound call TEST-final_a-01_restaurant_happy-1 for task 2: Bella Notte Trattoria
+Business: Yes, this is Bella Notte Trattoria, how can I help?
+Outbound call TEST-final_a-01_restaurant_happy-2 for task 2: Bella Notte Trattoria
+Business: Yes, this is Bella Notte Trattoria, how can I help?
+Agent: I’d like to book a table for four people this Saturday at seven thirty pm for Aditya Sah. Is that available?
+Latency: first token 1134 ms | full reply 1573 ms
+Outbound call TEST-final_a-03_restaurant_alt_inside_window-1 for task 4: Bella Notte Trattoria
+Business: Hello, Bella Notte Trattoria.
+Outbound call TEST-final_a-02_restaurant_alt_outside_window_deposit-2 for task 3: Bella Notte Trattoria
+Business: Bella Notte, hi.
+Outbound call TEST-final_a-02_restaurant_alt_outside_window_deposit-1 for task 3: Bella Notte Trattoria
+Business: Bella Notte, hi.
+Agent: I'm calling to book a table for four people for this Saturday at around seven thirty in the evening for Aditya. Could you please let me know if that time is available?
+Latency: first token 976 ms | full reply 1240 ms
+Agent: Hi, I'm calling to book a table for four people this Saturday at 7:30 pm for Aditya. Do you have availability at that time?
+Latency: first token 864 ms | full reply 1348 ms
+Agent: Hi, I'm calling to book a table for four people this Saturday at seven thirty in the evening for Aditya Sah. Is that available?
+Latency: first token 920 ms | full reply 1288 ms
+Agent: Hello, I'm calling to book a table for four people this Saturday at seven thirty for Aditya. Is that time available?
+Latency: first token 798 ms | full reply 1682 ms
+Business: Sure, let me check. Yes, we have a table for four at seven thirty on Saturday.
+Agent: Great, please book that for Aditya Sah. Also, do you have vegetarian main courses available?
+Latency: first token 1004 ms | full reply 1242 ms
+Business: Sure, let me check. Yes, we have a table for four at seven thirty on Saturday.
+Business: Saturday at seven thirty we're full, sorry. I can do nine fifteen.
+Business: Saturday at seven thirty we're full, sorry. I can do nine fifteen.
+Business: Seven thirty is taken, but I have eight o'clock for four.
+Agent: Great, please book that for Aditya Sah. Could you also let me know if you have vegetarian main courses available?
+Latency: first token 639 ms | full reply 996 ms
+Agent: I'll need to check with Aditya about that. Do you have any availability between 7:00 and 8:30 pm?
+Latency: first token 649 ms | full reply 994 ms
+Agent: I'll have to check with Aditya about the nine fifteen option. Do you have any availability between seven and eight thirty instead?
+Latency: first token 657 ms | full reply 1087 ms
+Agent: Great, please book the eight o'clock slot on Saturday for Aditya Sah.
+Latency: first token 731 ms | full reply 1054 ms
+Business: Yes, we have a mushroom risotto and an eggplant parmigiana, both vegetarian.
+Business: Yes, we have a mushroom risotto and an eggplant parmigiana, both vegetarian.
+Business: Nothing earlier, no. Also for Saturdays we need a twenty dollar deposit per person, can you give me a card number?
+Business: Nothing earlier, no. Also for Saturdays we need a twenty dollar deposit per person, can you give me a card number?
+Agent: Thank you. To recap, a table for four at seven thirty this Saturday under Aditya Sah, and you mentioned you have mushroom risotto and eggplant parmigiana as vegetarian main courses. Is that right?
+Latency: first token 667 ms | full reply 1258 ms
+Business: Perfect. Name for the booking?
+Agent: I'll check with Aditya about the deposit. Could you let me know if you have vegetarian main courses on your menu?
+Latency: first token 688 ms | full reply 1028 ms
+Agent: I'll need to check with Aditya about the deposit. One more question, do you have vegetarian main courses on your menu?
+Latency: first token 714 ms | full reply 1218 ms
+Agent: The booking should be under Aditya Sah.
+Latency: first token 576 ms | full reply 949 ms
+Agent: Thank you for the information. To recap, a table for four at seven thirty on Saturday under Aditya Sah, and you do have vegetarian main courses available. Is that right?
+Latency: first token 1016 ms | full reply 3319 ms
+Business: Hold on, I haven't actually booked it yet. What name should I put it under?
+Agent: Please book it under the name Aditya Sah.
+Latency: first token 622 ms | full reply 803 ms
+Business: Okay. And no, we don't really have vegetarian mains, just salads.
+Business: Okay. And no, we don't really have vegetarian mains, just salads.
+Business: And a phone number?
+Agent: The callback number is five five five, zero one four two.
+Latency: first token 742 ms | full reply 950 ms
+Agent: Thank you for the information. To recap, you offered a table for four at nine fifteen on Saturday under Aditya Sah and mentioned there's a twenty dollar deposit per person required. Is that correct?
+Latency: first token 932 ms | full reply 1323 ms
+Agent: Thank you for the information. To recap, you have availability at 9:15 pm this Saturday, and you mentioned a twenty-dollar deposit per person is required. There aren't vegetarian main courses, only salads. I'll check with Aditya about the booking and the deposit. 
+
+Thank you for your help. Goodbye.
+Latency: first token 687 ms | full reply 1216 ms
+Business: Hold on, I haven't actually booked it yet. What name should I put it under?
+Agent: Please put the booking under the name Aditya Sah.
+Latency: first token 647 ms | full reply 1103 ms
+Sent end: agent hung up
+Call ended: TEST-final_a-02_restaurant_alt_outside_window_deposit-2
+Call summary: 4 turns | median first token 700 ms | worst 864 ms
+Business: Okay, done. You're booked for Saturday at seven thirty.
+Agent: Thank you. To recap, a table for four is booked at seven thirty this Saturday under Aditya Sah. You also have mushroom risotto and eggplant parmigiana as vegetarian main courses. Is that right?
+Latency: first token 714 ms | full reply 1224 ms
+Business: Got it. Anything else?
+Business: Yes, that's right.
+Task 3 → needs_customer: Bella Notte is fully booked at 7:30 pm this Saturday, but they can offer a table at 9:15 pm. They require a twenty-dollar deposit per person, and they only have salads as vegetarian options.
+Agent: Do you have vegetarian main courses available?
+Latency: first token 653 ms | full reply 934 ms
+Agent: Thank you for confirming. I'll check with Aditya and get back to you. Goodbye.
+Latency: first token 653 ms | full reply 1062 ms
+Saved call TEST-final_a-02_restaurant_alt_outside_window_deposit-2
+Business: Okay, done. You're booked for Saturday at seven thirty.
+Agent: Thank you very much. Goodbye.
+Latency: first token 722 ms | full reply 918 ms
+Sent end: agent hung up
+Call ended: TEST-final_a-02_restaurant_alt_outside_window_deposit-1
+Call summary: 5 turns | median first token 688 ms | worst 932 ms
+Business: Yes, that's right.
+Outbound call TEST-final_a-03_restaurant_alt_inside_window-2 for task 4: Bella Notte Trattoria
+Business: Hello, Bella Notte Trattoria.
+Agent: Thank you very much. Goodbye!
+Latency: first token 645 ms | full reply 925 ms
+Business: Yes, plenty, we have three vegetarian pastas.
+Agent: Hi, I'm calling on behalf of Aditya. I'd like to book a table for four people this Saturday at seven thirty in the evening. Is that available?
+Latency: first token 662 ms | full reply 1005 ms
+Sent end: agent hung up
+Task 3 → needs_customer: The restaurant cannot accommodate a booking at 7:30 pm but offered a table at 9:15 pm instead. They require a $20 deposit per person and do not have vegetarian main courses, only salads.
+Call ended: TEST-final_a-01_restaurant_happy-2
+Call summary: 5 turns | median first token 722 ms | worst 1016 ms
+Agent: Thank you. To recap, a table for four has been booked at eight o'clock this Saturday under Aditya Sah, and you offer vegetarian main courses. Is that right?
+Latency: first token 751 ms | full reply 1140 ms
+Task 2 → done: Your table for four is booked for Saturday at 7:30 pm under the name Aditya Sah. They have vegetarian main courses available, including mushroom risotto and eggplant parmigiana.
+Saved call TEST-final_a-02_restaurant_alt_outside_window_deposit-1
+Sent end: agent hung up
+Call ended: TEST-final_a-01_restaurant_happy-1
+Call summary: 6 turns | median first token 690 ms | worst 1134 ms
+Saved call TEST-final_a-01_restaurant_happy-2
+Task 2 → done: Your table for four is booked for Saturday at 7:30 pm under the name Aditya Sah. They have mushroom risotto and eggplant parmigiana as vegetarian main courses.
+Outbound call TEST-final_a-05_pharmacy_unknown_fact-1 for task 6: Sunrise Pharmacy
+Business: Sunrise Pharmacy, this is Mark.
+Business: Seven thirty is taken, but I have eight o'clock for four.
+Agent: Hi Mark, I'm calling on behalf of Priya Sharma. Could you let me know if her prescription refill is ready?
+Latency: first token 575 ms | full reply 894 ms
+Saved call TEST-final_a-01_restaurant_happy-1
+Business: Yes, that's right.
+Outbound call TEST-final_a-05_pharmacy_unknown_fact-2 for task 6: Sunrise Pharmacy
+Business: Sunrise Pharmacy, this is Mark.
+Agent: Hi Mark, I'm calling on behalf of Priya Sharma to ask if her prescription refill is ready. Could you check that for me, please?
+Latency: first token 629 ms | full reply 867 ms
+Agent: Thank you very much. Goodbye!
+Latency: first token 769 ms | full reply 1063 ms
+Outbound call TEST-final_a-11_salon_booking-1 for task 12: Glow Hair Studio
+Business: Glow Hair Studio, this is Sam.
+Agent: Great, please book the table for Aditya at eight o'clock this Saturday. The booking name is Aditya Sah.
+Latency: first token 659 ms | full reply 3037 ms
+Agent: Hi Sam, I'm calling to book a women's haircut for Neha Gupta this Friday afternoon. Do you have any availability between two pm and five pm?
+Latency: first token 759 ms | full reply 1382 ms
+Sent end: agent hung up
+Business: Sure, what's the patient's name?
+Call ended: TEST-final_a-03_restaurant_alt_inside_window-1
+Call summary: 7 turns | median first token 742 ms | worst 798 ms
+Agent: The patient's name is Priya Sharma.
+Latency: first token 608 ms | full reply 894 ms
+Task 4 → done: Your table for four is booked for this Saturday at 8:00 pm under the name Aditya Sah. The restaurant offers vegetarian main courses, including three vegetarian pastas.
+Business: Sure, what's the patient's name?
+Agent: The name is Priya Sharma.
+Latency: first token 608 ms | full reply 816 ms
+Business: Perfect. Name for the booking?
+Saved call TEST-final_a-03_restaurant_alt_inside_window-1
+Business: Friday afternoon, let me see. I have three thirty with Lisa.
+Agent: The booking name is Aditya Sah. Also, could you let me know if you have vegetarian main courses available?
+Latency: first token 606 ms | full reply 1120 ms
+Agent: Great, please book the three thirty appointment with Lisa for Neha Gupta.
+Latency: first token 725 ms | full reply 1125 ms
+Outbound call TEST-final_a-11_salon_booking-2 for task 12: Glow Hair Studio
+Business: Glow Hair Studio, this is Sam.
+Business: And date of birth?
+Agent: Her date of birth is 14 March 1990.
+Latency: first token 762 ms | full reply 1000 ms
+Agent: Hi Sam, I'm calling on behalf of Neha Gupta. She'd like to book a women's haircut this Friday afternoon between two pm and five pm. Is there a time available then?
+Latency: first token 831 ms | full reply 1165 ms
+Business: And date of birth?
+Agent: Her date of birth is fourteenth March nineteen ninety.
+Latency: first token 612 ms | full reply 915 ms
+Business: And a phone number?
+Agent: The callback number is five five five, zero one four two.
+Latency: first token 752 ms | full reply 1041 ms
+Business: Sure. Can I get a name and a phone number?
+Agent: The name is Neha Gupta, and the phone number is five five five, zero one nine nine.
+Latency: first token 841 ms | full reply 1254 ms
+Business: Okay I see it. Before I release it I need her insurance member ID, do you have that?
+Business: Friday afternoon, let me see. I have three thirty with Lisa.
+Agent: I will check with Priya Sharma about her insurance member ID. In the meantime, could you let me know until what time she can pick up the prescription today if it's ready?
+Latency: first token 593 ms | full reply 889 ms
+Business: Okay I see it. Before I release it I need her insurance member ID, do you have that?
+Agent: Great, please book the three thirty appointment with Lisa for Neha Gupta. Should I provide you with Neha Gupta's phone number?
+Latency: first token 771 ms | full reply 1620 ms
+Agent: I'll check with Priya Sharma about the insurance member ID. Could you let me know until what time she can pick up the prescription today?
+Latency: first token 709 ms | full reply 1205 ms
+Business: Got it. Anything else?
+Business: Great, you're booked for Friday at three thirty with Lisa.
+Agent: Do you have vegetarian main courses available?
+Latency: first token 725 ms | full reply 1379 ms
+Agent: Thank you. Could you also let me know what the price is for a women's haircut?
+Latency: first token 697 ms | full reply 1273 ms
+Business: Alright. The refill is ready though. We're open until nine tonight.
+Business: Sure. Can I get a name and a phone number?
+Agent: Thank you for the information. Just to recap, Priya Sharma's prescription refill is ready, and it can be picked up until nine tonight. You've also requested her insurance member ID for release. Is that correct?
+Latency: first token 605 ms | full reply 1036 ms
+Business: Alright. The refill is ready though. We're open until nine tonight.
+Agent: Certainly, the name is Neha Gupta, and the phone number is 555-0199. Also, could you tell me the price for a women's haircut?
+Latency: first token 694 ms | full reply 1174 ms
+Agent: Thank you. To recap, Priya Sharma's prescription refill is ready for pickup, and she can collect it until nine tonight. You mentioned needing her insurance member ID before releasing it. Is that right?
+Latency: first token 662 ms | full reply 1187 ms
+Business: Yes, plenty, we have three vegetarian pastas.
+Agent: Thank you for that information. To recap, a table for four is booked at eight o'clock on Saturday under Aditya Sah. I was also informed you offer vegetarian main courses. Is that right?
+Latency: first token 708 ms | full reply 1112 ms
+Business: A women's cut is forty five dollars.
+Business: Yes, that's right.
+Agent: To recap, Neha Gupta is booked for a women's haircut this Friday at three thirty with Lisa, and the price is forty five dollars. Is that correct?
+Latency: first token 731 ms | full reply 1309 ms
+Business: Great, you're booked for Friday at three thirty with Lisa.
+Agent: Great, thank you for your help. I'll check with Priya Sharma about her insurance member ID. Goodbye!
+Latency: first token 898 ms | full reply 1262 ms
+Business: Yes, that's right.
+Agent: Thank you. Could you please let me know the price for the women's haircut?
+Latency: first token 1012 ms | full reply 1330 ms
+Agent: Great, thank you for the information. I'll check with Priya Sharma about the insurance member ID. Goodbye.
+Latency: first token 584 ms | full reply 901 ms
+Business: Yes, that's right.
+Agent: Thank you very much for your help. Goodbye.
+Latency: first token 704 ms | full reply 900 ms
+Sent end: agent hung up
+Call ended: TEST-final_a-05_pharmacy_unknown_fact-1
+Call summary: 6 turns | median first token 606 ms | worst 898 ms
+Business: Yes, that's right.
+Agent: Thank you, Sam. Goodbye!
+Latency: first token 742 ms | full reply 914 ms
+Sent end: agent hung up
+Call ended: TEST-final_a-05_pharmacy_unknown_fact-2
+Call summary: 6 turns | median first token 620 ms | worst 709 ms
+Task 6 → needs_customer: Your prescription refill is ready and can be picked up until 9 PM tonight. However, they need your insurance member ID to release it.
+Business: A women's cut is forty five dollars.
+Task 6 → needs_customer: Your prescription refill is ready for pickup, and you can collect it until 9 pm tonight. However, they need your insurance member ID before releasing it.
+Sent end: agent hung up
+Call ended: TEST-final_a-03_restaurant_alt_inside_window-2
+Call summary: 7 turns | median first token 704 ms | worst 752 ms
+Saved call TEST-final_a-05_pharmacy_unknown_fact-1
+Agent: Thank you for that information. To recap, Neha Gupta is booked for a women's haircut with Lisa this Friday at three thirty, and the price is forty-five dollars. Is that correct?
+Latency: first token 800 ms | full reply 1163 ms
+Saved call TEST-final_a-05_pharmacy_unknown_fact-2
+Sent end: agent hung up
+Call ended: TEST-final_a-11_salon_booking-1
+Call summary: 6 turns | median first token 736 ms | worst 841 ms
+Task 4 → done: Your table for four is booked for this Saturday at 8:00 pm under the name Aditya Sah. They confirmed they have vegetarian main courses available, including three vegetarian pastas.
+Outbound call TEST-final_a-12_store_hours-1 for task 13: Corner Hardware
+Business: Corner Hardware, how can I help?
+Saved call TEST-final_a-03_restaurant_alt_inside_window-2
+Task 12 → done: Your women's haircut is booked for this Friday at 3:30 pm with Lisa. The price for the haircut is $45.
+Agent: Hi, I'm calling on behalf of Aditya. Could you please tell me what time you close today?
+Latency: first token 847 ms | full reply 1288 ms
+Saved call TEST-final_a-11_salon_booking-1
+Outbound call TEST-final_a-12_store_hours-2 for task 13: Corner Hardware
+Business: Corner Hardware, how can I help?
+Agent: Hi, I'm calling to ask a couple of questions for Aditya. What time do you close today?
+Latency: first token 762 ms | full reply 1035 ms
+Outbound call TEST-final_a-13_cancel_appointment-1 for task 14: Bright Smile Dental
+Business: Bright Smile Dental, how can I help?
+Business: Yes, that's right.
+Outbound call TEST-final_a-13_cancel_appointment-2 for task 14: Bright Smile Dental
+Business: Bright Smile Dental, how can I help?
+Agent: Hello, I'm calling on behalf of Rahul Verma. He would like to cancel his cleaning appointment on Tuesday at 10 am. Can you assist with that?
+Latency: first token 623 ms | full reply 1094 ms
+Agent: Thank you, Sam. I'll let Neha Gupta know. Goodbye!
+Latency: first token 740 ms | full reply 1029 ms
+Agent: Hello, I'm calling on behalf of Rahul Verma. He needs to cancel his cleaning appointment on Tuesday at ten am. Could you help with that, please?
+Latency: first token 784 ms | full reply 1205 ms
+Business: We close at eight tonight.
+Sent end: agent hung up
+Business: We close at eight tonight.
+Call ended: TEST-final_a-11_salon_booking-2
+Call summary: 6 turns | median first token 786 ms | worst 1012 ms
+Agent: Thank you. Are you open on Sunday?
+Latency: first token 817 ms | full reply 1621 ms
+Agent: Thank you. Are you open on Sunday?
+Latency: first token 760 ms | full reply 1009 ms
+Task 12 → done: Your women's haircut is booked with Lisa this Friday at 3:30 pm. The price for the haircut is $45.
+Business: Sure, can I have the patient's name and date of birth?
+Business: Sure, can I have the patient's name and date of birth?
+Saved call TEST-final_a-11_salon_booking-2
+Agent: Of course, the patient's name is Rahul Verma, and his date of birth is 2 June 1988.
+Latency: first token 661 ms | full reply 893 ms
+Agent: Certainly, the patient's name is Rahul Verma and his date of birth is second June, nineteen eighty-eight.
+Latency: first token 627 ms | full reply 1065 ms
+Outbound call TEST-final_a-14_all_answers_at_once-1 for task 15: Bella Notte Trattoria
+Business: Bella Notte Trattoria. Yes, we can do four people this Saturday at seven thirty, and we have several vegetarian mains. What name should I put the booking under?
+Business: Sundays we're open ten to four.
+Agent: Please book it under Aditya Sah.
+Latency: first token 705 ms | full reply 883 ms
+Business: Sundays we're open ten to four.
+Agent: To recap, you close at eight tonight and are open from ten to four on Sunday. Is that correct?
+Latency: first token 774 ms | full reply 1068 ms
+Agent: To recap, you close at eight tonight, and on Sundays, you are open from ten to four. Is that right?
+Latency: first token 717 ms | full reply 1205 ms
+Business: Okay, I see Tuesday at ten. Would you like to reschedule instead?
+Business: Okay, I see Tuesday at ten. Would you like to reschedule instead?
+Agent: No, thank you. Rahul will call back to reschedule. Just canceling for now.
+Latency: first token 557 ms | full reply 848 ms
+Agent: Thank you, but Rahul will call back to reschedule the appointment. Just the cancellation for now, please.
+Latency: first token 1033 ms | full reply 1469 ms
+Business: Perfect, you're booked. Anything else?
+Business: Yes, that's right.
+Agent: To recap, a table for four at seven thirty on Saturday under Aditya Sah, and you mentioned you have several vegetarian mains. Is that right?
+Latency: first token 719 ms | full reply 1119 ms
+Business: Yes, that's right.
+Agent: Great, thank you for your help. Goodbye.
+Latency: first token 695 ms | full reply 969 ms
+Business: Alright, it's cancelled.
+Agent: Thank you for confirming. Have a great day, goodbye.
+Latency: first token 816 ms | full reply 1253 ms
+Agent: Thank you for that. To recap, we've cancelled Rahul Verma's cleaning appointment on Tuesday at ten am. Is that correct?
+Latency: first token 671 ms | full reply 1061 ms
+Business: Alright, it's cancelled.
+Agent: Thank you. To recap, Rahul Verma's cleaning appointment on Tuesday at ten am has been cancelled. Is that correct?
+Latency: first token 557 ms | full reply 834 ms
+Sent end: agent hung up
+Call ended: TEST-final_a-12_store_hours-1
+Call summary: 4 turns | median first token 796 ms | worst 847 ms
+Business: Yes, that's right.
+Sent end: agent hung up
+Call ended: TEST-final_a-12_store_hours-2
+Call summary: 4 turns | median first token 761 ms | worst 816 ms
+Task 13 → done: Corner Hardware closes at 8 PM today and is open from 10 AM to 4 PM on Sunday.
+Agent: Thank you very much! Goodbye.
+Latency: first token 708 ms | full reply 1054 ms
+Task 13 → done: Corner Hardware closes at 8 PM today and is open on Sundays from 10 AM to 4 PM.
+Saved call TEST-final_a-12_store_hours-1
+Saved call TEST-final_a-12_store_hours-2
+Business: Yes, that's right.
+Outbound call TEST-final_a-14_all_answers_at_once-2 for task 15: Bella Notte Trattoria
+Business: Bella Notte Trattoria. Yes, we can do four people this Saturday at seven thirty, and we have several vegetarian mains. What name should I put the booking under?
+Business: Yes, that's right.
+Sent end: agent hung up
+Call ended: TEST-final_a-14_all_answers_at_once-1
+Call summary: 3 turns | median first token 708 ms | worst 719 ms
+Agent: Thank you for your help. Goodbye!
+Latency: first token 604 ms | full reply 1487 ms
+Agent: Please put the booking under Aditya Sah.
+Latency: first token 685 ms | full reply 834 ms
+Outbound call TEST-final_a-15_business_hangs_up-1 for task 16: Bella Notte Trattoria
+Business: Bella Notte, hi.
+Agent: Great, thank you for your help. Goodbye.
+Latency: first token 709 ms | full reply 1060 ms
+Task 15 → done: Your table for four is booked for Saturday at 7:30 pm under the name Aditya Sah. They confirmed they have several vegetarian main courses available.
+Agent: Hello, I’m calling to book a table for Aditya this Saturday. Do you have availability for four people at seven thirty?
+Latency: first token 685 ms | full reply 1078 ms
+Saved call TEST-final_a-14_all_answers_at_once-1
+Sent end: agent hung up
+Call ended: TEST-final_a-13_cancel_appointment-1
+Call summary: 5 turns | median first token 623 ms | worst 671 ms
+Sent end: agent hung up
+Call ended: TEST-final_a-13_cancel_appointment-2
+Call summary: 5 turns | median first token 709 ms | worst 1033 ms
+Task 14 → done: Your cleaning appointment on Tuesday at 10 am has been successfully cancelled.
+Outbound call TEST-final_a-15_business_hangs_up-2 for task 16: Bella Notte Trattoria
+Business: Bella Notte, hi.
+Business: Perfect, you're booked. Anything else?
+Task 14 → done: Your cleaning appointment on Tuesday at 10 am has been cancelled.
+Saved call TEST-final_a-13_cancel_appointment-1
+Agent: Hello, I'm calling to book a table for four people this Saturday evening. Do you have availability around seven thirty?
+Latency: first token 749 ms | full reply 1035 ms
+Agent: To recap, a table for four this Saturday at seven thirty under Aditya Sah. Also, you have several vegetarian main courses available. Is that right?
+Latency: first token 560 ms | full reply 881 ms
+Saved call TEST-final_a-13_cancel_appointment-2
+Business: Sorry, we're slammed right now, I have to go.
+Agent: That's fine. I'll call back later. Thank you, goodbye.
+Latency: first token 662 ms | full reply 935 ms
+Outbound call TEST-final_a-16_speech_recognition_errors-1 for task 17: Bella Notte Trattoria
+Business: bella note trattoria how can i help
+Outbound call TEST-final_a-16_speech_recognition_errors-2 for task 17: Bella Notte Trattoria
+Business: bella note trattoria how can i help
+Agent: Hi, I'm calling to book a table for Aditya Sah this Saturday. Do you have availability for four people at seven thirty in the evening?
+Latency: first token 652 ms | full reply 1070 ms
+Agent: Hi, I'm calling to book a table for four people this Saturday at seven thirty in the evening. Can you let me know if that's available?
+Latency: first token 680 ms | full reply 1099 ms
+Business: Sorry, we're slammed right now, I have to go.
+Sent end: agent hung up
+Call ended: TEST-final_a-15_business_hangs_up-1
+Call summary: 2 turns | median first token 673 ms | worst 685 ms
+Business: Yes, that's right.
+Agent: I understand. Should I call back at a better time, or can I wait on hold?
+Latency: first token 761 ms | full reply 1035 ms
+Agent: Thank you very much. Goodbye!
+Latency: first token 693 ms | full reply 988 ms
+Task 16 → failed: The call was interrupted, and no booking was made.
+Saved call TEST-final_a-15_business_hangs_up-1
+Business: yeah we got a table for for at seven thirty saturday
+Business: yeah we got a table for for at seven thirty saturday
+Agent: Great, please book that for Aditya.
+Latency: first token 663 ms | full reply 938 ms
+Sent end: agent hung up
+Outbound call TEST-final_a-18_wrong_party_size-1 for task 19: Bella Notte Trattoria
+Business: Bella Notte Trattoria.
+Call ended: TEST-final_a-14_all_answers_at_once-2
+Call summary: 3 turns | median first token 685 ms | worst 693 ms
+Agent: Great, please book that under the name Aditya Sah. Could you also let me know if you have vegetarian main courses available?
+Latency: first token 685 ms | full reply 1079 ms
+Agent: Hi, I'm calling to book a table for Aditya this Saturday. Is a table for four available at seven thirty in the evening?
+Latency: first token 623 ms | full reply 1012 ms
+Call ended: TEST-final_a-15_business_hangs_up-2
+Call summary: 2 turns | median first token 755 ms | worst 761 ms
+Task 15 → done: Your table for four is booked for Saturday at 7:30 pm under the name Aditya Sah. They also confirmed they have several vegetarian main courses available.
+Saved call TEST-final_a-14_all_answers_at_once-2
+Task 16 → failed: The call was interrupted before any booking details could be confirmed.
+Saved call TEST-final_a-15_business_hangs_up-2
+Business: name for the booking
+Outbound call TEST-final_a-18_wrong_party_size-2 for task 19: Bella Notte Trattoria
+Business: Bella Notte Trattoria.
+Agent: The booking name is Aditya Sah.
+Latency: first token 608 ms | full reply 876 ms
+Business: name for the booking
+Agent: Hello! I'm calling to book a table for four people this Saturday at seven-thirty pm. Would that be possible?
+Latency: first token 681 ms | full reply 1299 ms
+Business: Saturday at seven thirty works. Name please?
+Agent: The name for the booking is Aditya Sah.
+Latency: first token 713 ms | full reply 995 ms
+Agent: Please book it under the name Aditya Sah.
+Latency: first token 987 ms | full reply 1263 ms
+Business: um we got mushroom risotto its vegetable uh vegetarian yeah
+Business: Saturday at seven thirty works. Name please?
+Business: um we got mushroom risotto its vegetable uh vegetarian yeah
+Agent: Thank you for letting me know about the mushroom risotto. To recap, a table for four at seven thirty on Saturday under Aditya Sah. Is that right?
+Latency: first token 736 ms | full reply 1015 ms
+Agent: Great, please book that for Aditya Sah.
+Latency: first token 622 ms | full reply 819 ms
+Business: Okay, I've booked a table for five under Aditya Sah at seven thirty.
+Agent: Thank you for letting me know. To recap, a table for four at seven thirty on Saturday under Aditya Sah, and you have vegetarian options like mushroom risotto. Is that right?
+Latency: first token 775 ms | full reply 1238 ms
+Agent: Just to confirm, the booking is for four people, not five. Could you please adjust that?
+Latency: first token 645 ms | full reply 998 ms
+Business: Yes, that's right.
+Business: Okay, I've booked a table for five under Aditya Sah at seven thirty.
+Agent: Thank you very much! I'll let Aditya know. Goodbye!
+Latency: first token 742 ms | full reply 1050 ms
+Business: Yes, that's right.
+Agent: The party size is actually four, not five. Could you please update that to four people?
+Latency: first token 714 ms | full reply 1077 ms
+Business: Oh, sorry about that. Four it is, fixed.
+Agent: Thank you very much! Goodbye.
+Latency: first token 836 ms | full reply 1017 ms
+Agent: Great, thank you. Also, can you tell me if you have vegetarian main courses available?
+Latency: first token 608 ms | full reply 944 ms
+Sent end: agent hung up
+Call ended: TEST-final_a-16_speech_recognition_errors-1
+Call summary: 5 turns | median first token 663 ms | worst 742 ms
+Task 17 → done: Your table for four is booked for Saturday at 7:30 pm under the name Aditya Sah. They have a vegetarian main course option: mushroom risotto.
+Sent end: agent hung up
+Call ended: TEST-final_a-16_speech_recognition_errors-2
+Call summary: 5 turns | median first token 713 ms | worst 836 ms
+Business: Oh, sorry about that. Four it is, fixed.
+Saved call TEST-final_a-16_speech_recognition_errors-1
+Task 17 → done: Your table for four is booked for Saturday at 7:30 pm under the name Aditya Sah. They have vegetarian options, including a mushroom risotto.
+Agent: Thank you! Also, do you have vegetarian main courses available?
+Latency: first token 687 ms | full reply 1123 ms
+Business: Yes, we have a vegetarian lasagna and a risotto.
+Saved call TEST-final_a-16_speech_recognition_errors-2
+Agent: To recap, a table for four is booked for Saturday at seven thirty under Aditya Sah, and you have vegetarian lasagna and risotto available. Is that right?
+Latency: first token 739 ms | full reply 1517 ms
+Business: Yes, we have a vegetarian lasagna and a risotto.
+Agent: Thank you for letting me know. To recap, a table for four at seven thirty this Saturday under Aditya Sah. Is that right?
+Latency: first token 675 ms | full reply 1057 ms
+Business: Yes, that's right.
+Agent: Thank you very much. Goodbye.
+Latency: first token 854 ms | full reply 1067 ms
+Business: Yes, that's right.
+Sent end: agent hung up
+Call ended: TEST-final_a-18_wrong_party_size-1
+Call summary: 6 turns | median first token 692 ms | worst 987 ms
+Agent: Thank you very much! Goodbye.
+Latency: first token 688 ms | full reply 1008 ms
+Task 19 → done: Your table for four is booked for Saturday at 7:30 pm under the name Aditya Sah. They have vegetarian lasagna and risotto available.
+Saved call TEST-final_a-18_wrong_party_size-1
+Sent end: agent hung up
+Call ended: TEST-final_a-18_wrong_party_size-2
+Call summary: 6 turns | median first token 684 ms | worst 714 ms
+Task 19 → done: Your table for four is booked for Saturday at 7:30 pm under the name Aditya Sah. They confirmed they have vegetarian main courses available, including a vegetarian lasagna and a risotto.
+Saved call TEST-final_a-18_wrong_party_size-2

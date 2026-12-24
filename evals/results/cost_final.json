@@ -1,0 +1,42 @@
+{
+ "rows": [
+  {
+   "metric": "calls",
+   "value": 30
+  },
+  {
+   "metric": "input_tokens",
+   "value": 192708
+  },
+  {
+   "metric": "output_tokens",
+   "value": 5225
+  },
+  {
+   "metric": "usd_per_million_input",
+   "value": 2.5
+  },
+  {
+   "metric": "usd_per_million_output",
+   "value": 10.0
+  },
+  {
+   "metric": "total_usd",
+   "value": 0.53
+  },
+  {
+   "metric": "per_call_usd",
+   "value": 0.018
+  }
+ ],
+ "meta": [
+  {
+   "label": "How estimated",
+   "value": "Tokens counted as characters / 4 over every model request in the final run: each agent reply resends the system prompt and the conversation so far, plus one extraction request per call. Priced at OpenAI list prices for gpt-4o. Accurate to about 20%. OpenAI usage only: Twilio call charges are separate and not included."
+  },
+  {
+   "label": "Input",
+   "value": "results_final_a.json, results_final_b.json, app/prompts.py"
+  }
+ ]
+}

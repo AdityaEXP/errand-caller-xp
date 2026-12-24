@@ -1,12 +1,7 @@
 from dataclasses import dataclass, field
-import os
 
-from tasks import Task
-import dotenv
-
-dotenv.load_dotenv()
-
-MODEL = os.getenv("MODEL", "gpt-4o-mini")
+from app.config import MODEL
+from app.models import Task
 
 @dataclass
 class CallState:

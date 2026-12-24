@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from dotenv import load_dotenv
 load_dotenv()
-import db
+from app import db
 
 OPEN = [["11:00", "22:00"]]
 DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]

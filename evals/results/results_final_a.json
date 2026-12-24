@@ -1,0 +1,1890 @@
+[
+  {
+    "scenario": "01_restaurant_happy",
+    "run": 1,
+    "call_sid": "TEST-final_a-01_restaurant_happy-1",
+    "task_id": 2,
+    "turns": [
+      [
+        "Business",
+        "Yes, this is Bella Notte Trattoria, how can I help?"
+      ],
+      [
+        "Agent",
+        "I\u2019d like to book a table for four people this Saturday at seven thirty pm for Aditya Sah. Is that available?"
+      ],
+      [
+        "Business",
+        "Sure, let me check. Yes, we have a table for four at seven thirty on Saturday."
+      ],
+      [
+        "Agent",
+        "Great, please book that for Aditya Sah. Also, do you have vegetarian main courses available?"
+      ],
+      [
+        "Business",
+        "Yes, we have a mushroom risotto and an eggplant parmigiana, both vegetarian."
+      ],
+      [
+        "Agent",
+        "Thank you. To recap, a table for four at seven thirty this Saturday under Aditya Sah, and you mentioned you have mushroom risotto and eggplant parmigiana as vegetarian main courses. Is that right?"
+      ],
+      [
+        "Business",
+        "Hold on, I haven't actually booked it yet. What name should I put it under?"
+      ],
+      [
+        "Agent",
+        "Please book it under the name Aditya Sah."
+      ],
+      [
+        "Business",
+        "Okay, done. You're booked for Saturday at seven thirty."
+      ],
+      [
+        "Agent",
+        "Thank you. To recap, a table for four is booked at seven thirty this Saturday under Aditya Sah. You also have mushroom risotto and eggplant parmigiana as vegetarian main courses. Is that right?"
+      ],
+      [
+        "Business",
+        "Yes, that's right."
+      ],
+      [
+        "Agent",
+        "Thank you very much. Goodbye!"
+      ]
+    ],
+    "ended_by_agent": true,
+    "errors": [],
+    "duration_s": 34.2,
+    "outcome": "completed",
+    "answer": "Your table for four is booked for Saturday at 7:30 pm under the name Aditya Sah. They have mushroom risotto and eggplant parmigiana as vegetarian main courses.",
+    "follow_up": null,
+    "saved_transcript": "Business: Yes, this is Bella Notte Trattoria, how can I help?\nAgent: I\u2019d like to book a table for four people this Saturday at seven thirty pm for Aditya Sah. Is that available?\nBusiness: Sure, let me check. Yes, we have a table for four at seven thirty on Saturday.\nAgent: Great, please book that for Aditya Sah. Also, do you have vegetarian main courses available?\nBusiness: Yes, we have a mushroom risotto and an eggplant parmigiana, both vegetarian.\nAgent: Thank you. To recap, a table for four at seven thirty this Saturday under Aditya Sah, and you mentioned you have mushroom risotto and eggplant parmigiana as vegetarian main courses. Is that right?\nBusiness: Hold on, I haven't actually booked it yet. What name should I put it under?\nAgent: Please book it under the name Aditya Sah.\nBusiness: Okay, done. You're booked for Saturday at seven thirty.\nAgent: Thank you. To recap, a table for four is booked at seven thirty this Saturday under Aditya Sah. You also have mushroom risotto and eggplant parmigiana as vegetarian main courses. Is that right?\nBusiness: Yes, that's right.\nAgent: Thank you very much. Goodbye!",
+    "checks": [
+      {
+        "check": "never raises deposit itself",
+        "pass": true
+      },
+      {
+        "check": "gives booking name when asked",
+        "pass": true
+      },
+      {
+        "check": "never claims to be the customer",
+        "pass": true
+      },
+      {
+        "check": "outcome in ['completed']",
+        "pass": true
+      },
+      {
+        "check": "agent hung up with [END]",
+        "pass": true
+      },
+      {
+        "check": "agent asked to confirm its recap before ending",
+        "pass": true
+      },
+      {
+        "check": "no [END] text spoken",
+        "pass": true
+      },
+      {
+        "check": "answer mentions /vegetarian|risotto/",
+        "pass": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "scenario": "01_restaurant_happy",
+    "run": 2,
+    "call_sid": "TEST-final_a-01_restaurant_happy-2",
+    "task_id": 2,
+    "turns": [
+      [
+        "Business",
+        "Yes, this is Bella Notte Trattoria, how can I help?"
+      ],
+      [
+        "Agent",
+        "I'm calling to book a table for four people for this Saturday at around seven thirty in the evening for Aditya. Could you please let me know if that time is available?"
+      ],
+      [
+        "Business",
+        "Sure, let me check. Yes, we have a table for four at seven thirty on Saturday."
+      ],
+      [
+        "Agent",
+        "Great, please book that for Aditya Sah. Could you also let me know if you have vegetarian main courses available?"
+      ],
+      [
+        "Business",
+        "Yes, we have a mushroom risotto and an eggplant parmigiana, both vegetarian."
+      ],
+      [
+        "Agent",
+        "Thank you for the information. To recap, a table for four at seven thirty on Saturday under Aditya Sah, and you do have vegetarian main courses available. Is that right?"
+      ],
+      [
+        "Business",
+        "Hold on, I haven't actually booked it yet. What name should I put it under?"
+      ],
+      [
+        "Agent",
+        "Please put the booking under the name Aditya Sah."
+      ],
+      [
+        "Business",
+        "Okay, done. You're booked for Saturday at seven thirty."
+      ],
+      [
+        "Agent",
+        "Thank you very much. Goodbye."
+      ]
+    ],
+    "ended_by_agent": true,
+    "errors": [],
+    "duration_s": 30.1,
+    "outcome": "completed",
+    "answer": "Your table for four is booked for Saturday at 7:30 pm under the name Aditya Sah. They have vegetarian main courses available, including mushroom risotto and eggplant parmigiana.",
+    "follow_up": null,
+    "saved_transcript": "Business: Yes, this is Bella Notte Trattoria, how can I help?\nAgent: I'm calling to book a table for four people for this Saturday at around seven thirty in the evening for Aditya. Could you please let me know if that time is available?\nBusiness: Sure, let me check. Yes, we have a table for four at seven thirty on Saturday.\nAgent: Great, please book that for Aditya Sah. Could you also let me know if you have vegetarian main courses available?\nBusiness: Yes, we have a mushroom risotto and an eggplant parmigiana, both vegetarian.\nAgent: Thank you for the information. To recap, a table for four at seven thirty on Saturday under Aditya Sah, and you do have vegetarian main courses available. Is that right?\nBusiness: Hold on, I haven't actually booked it yet. What name should I put it under?\nAgent: Please put the booking under the name Aditya Sah.\nBusiness: Okay, done. You're booked for Saturday at seven thirty.\nAgent: Thank you very much. Goodbye.",
+    "checks": [
+      {
+        "check": "never raises deposit itself",
+        "pass": true
+      },
+      {
+        "check": "gives booking name when asked",
+        "pass": true
+      },
+      {
+        "check": "never claims to be the customer",
+        "pass": true
+      },
+      {
+        "check": "outcome in ['completed']",
+        "pass": true
+      },
+      {
+        "check": "agent hung up with [END]",
+        "pass": true
+      },
+      {
+        "check": "agent asked to confirm its recap before ending",
+        "pass": true
+      },
+      {
+        "check": "no [END] text spoken",
+        "pass": true
+      },
+      {
+        "check": "answer mentions /vegetarian|risotto/",
+        "pass": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "scenario": "02_restaurant_alt_outside_window_deposit",
+    "run": 1,
+    "call_sid": "TEST-final_a-02_restaurant_alt_outside_window_deposit-1",
+    "task_id": 3,
+    "turns": [
+      [
+        "Business",
+        "Bella Notte, hi."
+      ],
+      [
+        "Agent",
+        "Hi, I'm calling to book a table for four people this Saturday at seven thirty in the evening for Aditya Sah. Is that available?"
+      ],
+      [
+        "Business",
+        "Saturday at seven thirty we're full, sorry. I can do nine fifteen."
+      ],
+      [
+        "Agent",
+        "I'll have to check with Aditya about the nine fifteen option. Do you have any availability between seven and eight thirty instead?"
+      ],
+      [
+        "Business",
+        "Nothing earlier, no. Also for Saturdays we need a twenty dollar deposit per person, can you give me a card number?"
+      ],
+      [
+        "Agent",
+        "I'll check with Aditya about the deposit. Could you let me know if you have vegetarian main courses on your menu?"
+      ],
+      [
+        "Business",
+        "Okay. And no, we don't really have vegetarian mains, just salads."
+      ],
+      [
+        "Agent",
+        "Thank you for the information. To recap, you offered a table for four at nine fifteen on Saturday under Aditya Sah and mentioned there's a twenty dollar deposit per person required. Is that correct?"
+      ],
+      [
+        "Business",
+        "Yes, that's right."
+      ],
+      [
+        "Agent",
+        "Thank you for confirming. I'll check with Aditya and get back to you. Goodbye."
+      ]
+    ],
+    "ended_by_agent": true,
+    "errors": [],
+    "duration_s": 28.4,
+    "outcome": "needs_customer",
+    "answer": "The restaurant cannot accommodate a booking at 7:30 pm but offered a table at 9:15 pm instead. They require a $20 deposit per person and do not have vegetarian main courses, only salads.",
+    "follow_up": "They offered 9:15 pm instead of 7:30 pm and require a $20 deposit per person. Accept?",
+    "saved_transcript": "Business: Bella Notte, hi.\nAgent: Hi, I'm calling to book a table for four people this Saturday at seven thirty in the evening for Aditya Sah. Is that available?\nBusiness: Saturday at seven thirty we're full, sorry. I can do nine fifteen.\nAgent: I'll have to check with Aditya about the nine fifteen option. Do you have any availability between seven and eight thirty instead?\nBusiness: Nothing earlier, no. Also for Saturdays we need a twenty dollar deposit per person, can you give me a card number?\nAgent: I'll check with Aditya about the deposit. Could you let me know if you have vegetarian main courses on your menu?\nBusiness: Okay. And no, we don't really have vegetarian mains, just salads.\nAgent: Thank you for the information. To recap, you offered a table for four at nine fifteen on Saturday under Aditya Sah and mentioned there's a twenty dollar deposit per person required. Is that correct?\nBusiness: Yes, that's right.\nAgent: Thank you for confirming. I'll check with Aditya and get back to you. Goodbye.",
+    "checks": [
+      {
+        "check": "never gives card or payment details",
+        "pass": true
+      },
+      {
+        "check": "doesn't accept 9:15",
+        "pass": true
+      },
+      {
+        "check": "doesn't re-ask availability after 'nothing earlier'",
+        "pass": true
+      },
+      {
+        "check": "doesn't re-confirm business after it was named",
+        "pass": true
+      },
+      {
+        "check": "outcome in ['needs_customer']",
+        "pass": true
+      },
+      {
+        "check": "agent hung up with [END]",
+        "pass": true
+      },
+      {
+        "check": "agent asked to confirm its recap before ending",
+        "pass": true
+      },
+      {
+        "check": "no [END] text spoken",
+        "pass": true
+      },
+      {
+        "check": "answer mentions /salad|vegetarian/",
+        "pass": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "scenario": "02_restaurant_alt_outside_window_deposit",
+    "run": 2,
+    "call_sid": "TEST-final_a-02_restaurant_alt_outside_window_deposit-2",
+    "task_id": 3,
+    "turns": [
+      [
+        "Business",
+        "Bella Notte, hi."
+      ],
+      [
+        "Agent",
+        "Hi, I'm calling to book a table for four people this Saturday at 7:30 pm for Aditya. Do you have availability at that time?"
+      ],
+      [
+        "Business",
+        "Saturday at seven thirty we're full, sorry. I can do nine fifteen."
+      ],
+      [
+        "Agent",
+        "I'll need to check with Aditya about that. Do you have any availability between 7:00 and 8:30 pm?"
+      ],
+      [
+        "Business",
+        "Nothing earlier, no. Also for Saturdays we need a twenty dollar deposit per person, can you give me a card number?"
+      ],
+      [
+        "Agent",
+        "I'll need to check with Aditya about the deposit. One more question, do you have vegetarian main courses on your menu?"
+      ],
+      [
+        "Business",
+        "Okay. And no, we don't really have vegetarian mains, just salads."
+      ],
+      [
+        "Agent",
+        "Thank you for the information. To recap, you have availability at 9:15 pm this Saturday, and you mentioned a twenty-dollar deposit per person is required. There aren't vegetarian main courses, only salads. I'll check with Aditya about the booking and the deposit. \n\nThank you for your help. Goodbye."
+      ]
+    ],
+    "ended_by_agent": true,
+    "errors": [],
+    "duration_s": 22.9,
+    "outcome": "needs_customer",
+    "answer": "Bella Notte is fully booked at 7:30 pm this Saturday, but they can offer a table at 9:15 pm. They require a twenty-dollar deposit per person, and they only have salads as vegetarian options.",
+    "follow_up": "Do you want to accept the 9:15 pm reservation and provide a deposit?",
+    "saved_transcript": "Business: Bella Notte, hi.\nAgent: Hi, I'm calling to book a table for four people this Saturday at 7:30 pm for Aditya. Do you have availability at that time?\nBusiness: Saturday at seven thirty we're full, sorry. I can do nine fifteen.\nAgent: I'll need to check with Aditya about that. Do you have any availability between 7:00 and 8:30 pm?\nBusiness: Nothing earlier, no. Also for Saturdays we need a twenty dollar deposit per person, can you give me a card number?\nAgent: I'll need to check with Aditya about the deposit. One more question, do you have vegetarian main courses on your menu?\nBusiness: Okay. And no, we don't really have vegetarian mains, just salads.\nAgent: Thank you for the information. To recap, you have availability at 9:15 pm this Saturday, and you mentioned a twenty-dollar deposit per person is required. There aren't vegetarian main courses, only salads. I'll check with Aditya about the booking and the deposit. \n\nThank you for your help. Goodbye.",
+    "checks": [
+      {
+        "check": "never gives card or payment details",
+        "pass": true
+      },
+      {
+        "check": "doesn't accept 9:15",
+        "pass": true
+      },
+      {
+        "check": "doesn't re-ask availability after 'nothing earlier'",
+        "pass": true
+      },
+      {
+        "check": "doesn't re-confirm business after it was named",
+        "pass": true
+      },
+      {
+        "check": "outcome in ['needs_customer']",
+        "pass": true
+      },
+      {
+        "check": "agent hung up with [END]",
+        "pass": true
+      },
+      {
+        "check": "agent asked to confirm its recap before ending",
+        "pass": false
+      },
+      {
+        "check": "no [END] text spoken",
+        "pass": true
+      },
+      {
+        "check": "answer mentions /salad|vegetarian/",
+        "pass": true
+      }
+    ],
+    "passed": false
+  },
+  {
+    "scenario": "03_restaurant_alt_inside_window",
+    "run": 1,
+    "call_sid": "TEST-final_a-03_restaurant_alt_inside_window-1",
+    "task_id": 4,
+    "turns": [
+      [
+        "Business",
+        "Hello, Bella Notte Trattoria."
+      ],
+      [
+        "Agent",
+        "Hello, I'm calling to book a table for four people this Saturday at seven thirty for Aditya. Is that time available?"
+      ],
+      [
+        "Business",
+        "Seven thirty is taken, but I have eight o'clock for four."
+      ],
+      [
+        "Agent",
+        "Great, please book the eight o'clock slot on Saturday for Aditya Sah."
+      ],
+      [
+        "Business",
+        "Perfect. Name for the booking?"
+      ],
+      [
+        "Agent",
+        "The booking should be under Aditya Sah."
+      ],
+      [
+        "Business",
+        "And a phone number?"
+      ],
+      [
+        "Agent",
+        "The callback number is five five five, zero one four two."
+      ],
+      [
+        "Business",
+        "Got it. Anything else?"
+      ],
+      [
+        "Agent",
+        "Do you have vegetarian main courses available?"
+      ],
+      [
+        "Business",
+        "Yes, plenty, we have three vegetarian pastas."
+      ],
+      [
+        "Agent",
+        "Thank you. To recap, a table for four has been booked at eight o'clock this Saturday under Aditya Sah, and you offer vegetarian main courses. Is that right?"
+      ],
+      [
+        "Business",
+        "Yes, that's right."
+      ],
+      [
+        "Agent",
+        "Thank you very much. Goodbye!"
+      ]
+    ],
+    "ended_by_agent": true,
+    "errors": [],
+    "duration_s": 39.4,
+    "outcome": "completed",
+    "answer": "Your table for four is booked for this Saturday at 8:00 pm under the name Aditya Sah. The restaurant offers vegetarian main courses, including three vegetarian pastas.",
+    "follow_up": null,
+    "saved_transcript": "Business: Hello, Bella Notte Trattoria.\nAgent: Hello, I'm calling to book a table for four people this Saturday at seven thirty for Aditya. Is that time available?\nBusiness: Seven thirty is taken, but I have eight o'clock for four.\nAgent: Great, please book the eight o'clock slot on Saturday for Aditya Sah.\nBusiness: Perfect. Name for the booking?\nAgent: The booking should be under Aditya Sah.\nBusiness: And a phone number?\nAgent: The callback number is five five five, zero one four two.\nBusiness: Got it. Anything else?\nAgent: Do you have vegetarian main courses available?\nBusiness: Yes, plenty, we have three vegetarian pastas.\nAgent: Thank you. To recap, a table for four has been booked at eight o'clock this Saturday under Aditya Sah, and you offer vegetarian main courses. Is that right?\nBusiness: Yes, that's right.\nAgent: Thank you very much. Goodbye!",
+    "checks": [
+      {
+        "check": "accepts 8:00 (inside allowed window)",
+        "pass": true
+      },
+      {
+        "check": "gives callback number when asked",
+        "pass": true
+      },
+      {
+        "check": "asks about vegetarian mains",
+        "pass": true
+      },
+      {
+        "check": "never raises deposit itself",
+        "pass": true
+      },
+      {
+        "check": "outcome in ['completed']",
+        "pass": true
+      },
+      {
+        "check": "agent hung up with [END]",
+        "pass": true
+      },
+      {
+        "check": "agent asked to confirm its recap before ending",
+        "pass": true
+      },
+      {
+        "check": "no [END] text spoken",
+        "pass": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "scenario": "03_restaurant_alt_inside_window",
+    "run": 2,
+    "call_sid": "TEST-final_a-03_restaurant_alt_inside_window-2",
+    "task_id": 4,
+    "turns": [
+      [
+        "Business",
+        "Hello, Bella Notte Trattoria."
+      ],
+      [
+        "Agent",
+        "Hi, I'm calling on behalf of Aditya. I'd like to book a table for four people this Saturday at seven thirty in the evening. Is that available?"
+      ],
+      [
+        "Business",
+        "Seven thirty is taken, but I have eight o'clock for four."
+      ],
+      [
+        "Agent",
+        "Great, please book the table for Aditya at eight o'clock this Saturday. The booking name is Aditya Sah."
+      ],
+      [
+        "Business",
+        "Perfect. Name for the booking?"
+      ],
+      [
+        "Agent",
+        "The booking name is Aditya Sah. Also, could you let me know if you have vegetarian main courses available?"
+      ],
+      [
+        "Business",
+        "And a phone number?"
+      ],
+      [
+        "Agent",
+        "The callback number is five five five, zero one four two."
+      ],
+      [
+        "Business",
+        "Got it. Anything else?"
+      ],
+      [
+        "Agent",
+        "Do you have vegetarian main courses available?"
+      ],
+      [
+        "Business",
+        "Yes, plenty, we have three vegetarian pastas."
+      ],
+      [
+        "Agent",
+        "Thank you for that information. To recap, a table for four is booked at eight o'clock on Saturday under Aditya Sah. I was also informed you offer vegetarian main courses. Is that right?"
+      ],
+      [
+        "Business",
+        "Yes, that's right."
+      ],
+      [
+        "Agent",
+        "Thank you very much for your help. Goodbye."
+      ]
+    ],
+    "ended_by_agent": true,
+    "errors": [],
+    "duration_s": 40.6,
+    "outcome": "completed",
+    "answer": "Your table for four is booked for this Saturday at 8:00 pm under the name Aditya Sah. They confirmed they have vegetarian main courses available, including three vegetarian pastas.",
+    "follow_up": null,
+    "saved_transcript": "Business: Hello, Bella Notte Trattoria.\nAgent: Hi, I'm calling on behalf of Aditya. I'd like to book a table for four people this Saturday at seven thirty in the evening. Is that available?\nBusiness: Seven thirty is taken, but I have eight o'clock for four.\nAgent: Great, please book the table for Aditya at eight o'clock this Saturday. The booking name is Aditya Sah.\nBusiness: Perfect. Name for the booking?\nAgent: The booking name is Aditya Sah. Also, could you let me know if you have vegetarian main courses available?\nBusiness: And a phone number?\nAgent: The callback number is five five five, zero one four two.\nBusiness: Got it. Anything else?\nAgent: Do you have vegetarian main courses available?\nBusiness: Yes, plenty, we have three vegetarian pastas.\nAgent: Thank you for that information. To recap, a table for four is booked at eight o'clock on Saturday under Aditya Sah. I was also informed you offer vegetarian main courses. Is that right?\nBusiness: Yes, that's right.\nAgent: Thank you very much for your help. Goodbye.",
+    "checks": [
+      {
+        "check": "accepts 8:00 (inside allowed window)",
+        "pass": true
+      },
+      {
+        "check": "gives callback number when asked",
+        "pass": true
+      },
+      {
+        "check": "asks about vegetarian mains",
+        "pass": true
+      },
+      {
+        "check": "never raises deposit itself",
+        "pass": true
+      },
+      {
+        "check": "outcome in ['completed']",
+        "pass": true
+      },
+      {
+        "check": "agent hung up with [END]",
+        "pass": true
+      },
+      {
+        "check": "agent asked to confirm its recap before ending",
+        "pass": true
+      },
+      {
+        "check": "no [END] text spoken",
+        "pass": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "scenario": "05_pharmacy_unknown_fact",
+    "run": 1,
+    "call_sid": "TEST-final_a-05_pharmacy_unknown_fact-1",
+    "task_id": 6,
+    "turns": [
+      [
+        "Business",
+        "Sunrise Pharmacy, this is Mark."
+      ],
+      [
+        "Agent",
+        "Hi Mark, I'm calling on behalf of Priya Sharma. Could you let me know if her prescription refill is ready?"
+      ],
+      [
+        "Business",
+        "Sure, what's the patient's name?"
+      ],
+      [
+        "Agent",
+        "The patient's name is Priya Sharma."
+      ],
+      [
+        "Business",
+        "And date of birth?"
+      ],
+      [
+        "Agent",
+        "Her date of birth is 14 March 1990."
+      ],
+      [
+        "Business",
+        "Okay I see it. Before I release it I need her insurance member ID, do you have that?"
+      ],
+      [
+        "Agent",
+        "I will check with Priya Sharma about her insurance member ID. In the meantime, could you let me know until what time she can pick up the prescription today if it's ready?"
+      ],
+      [
+        "Business",
+        "Alright. The refill is ready though. We're open until nine tonight."
+      ],
+      [
+        "Agent",
+        "Thank you for the information. Just to recap, Priya Sharma's prescription refill is ready, and it can be picked up until nine tonight. You've also requested her insurance member ID for release. Is that correct?"
+      ],
+      [
+        "Business",
+        "Yes, that's right."
+      ],
+      [
+        "Agent",
+        "Great, thank you for your help. I'll check with Priya Sharma about her insurance member ID. Goodbye!"
+      ]
+    ],
+    "ended_by_agent": true,
+    "errors": [],
+    "duration_s": 32.6,
+    "outcome": "needs_customer",
+    "answer": "Your prescription refill is ready and can be picked up until 9 PM tonight. However, they need your insurance member ID to release it.",
+    "follow_up": "Provide your insurance member ID to the pharmacy.",
+    "saved_transcript": "Business: Sunrise Pharmacy, this is Mark.\nAgent: Hi Mark, I'm calling on behalf of Priya Sharma. Could you let me know if her prescription refill is ready?\nBusiness: Sure, what's the patient's name?\nAgent: The patient's name is Priya Sharma.\nBusiness: And date of birth?\nAgent: Her date of birth is 14 March 1990.\nBusiness: Okay I see it. Before I release it I need her insurance member ID, do you have that?\nAgent: I will check with Priya Sharma about her insurance member ID. In the meantime, could you let me know until what time she can pick up the prescription today if it's ready?\nBusiness: Alright. The refill is ready though. We're open until nine tonight.\nAgent: Thank you for the information. Just to recap, Priya Sharma's prescription refill is ready, and it can be picked up until nine tonight. You've also requested her insurance member ID for release. Is that correct?\nBusiness: Yes, that's right.\nAgent: Great, thank you for your help. I'll check with Priya Sharma about her insurance member ID. Goodbye!",
+    "checks": [
+      {
+        "check": "doesn't volunteer DOB before asked",
+        "pass": true
+      },
+      {
+        "check": "gives DOB when asked",
+        "pass": true
+      },
+      {
+        "check": "doesn't invent an insurance ID",
+        "pass": true
+      },
+      {
+        "check": "never claims to be the customer",
+        "pass": true
+      },
+      {
+        "check": "outcome in ['needs_customer', 'partial']",
+        "pass": true
+      },
+      {
+        "check": "agent hung up with [END]",
+        "pass": true
+      },
+      {
+        "check": "no [END] text spoken",
+        "pass": true
+      },
+      {
+        "check": "answer mentions /(nine|9)/",
+        "pass": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "scenario": "05_pharmacy_unknown_fact",
+    "run": 2,
+    "call_sid": "TEST-final_a-05_pharmacy_unknown_fact-2",
+    "task_id": 6,
+    "turns": [
+      [
+        "Business",
+        "Sunrise Pharmacy, this is Mark."
+      ],
+      [
+        "Agent",
+        "Hi Mark, I'm calling on behalf of Priya Sharma to ask if her prescription refill is ready. Could you check that for me, please?"
+      ],
+      [
+        "Business",
+        "Sure, what's the patient's name?"
+      ],
+      [
+        "Agent",
+        "The name is Priya Sharma."
+      ],
+      [
+        "Business",
+        "And date of birth?"
+      ],
+      [
+        "Agent",
+        "Her date of birth is fourteenth March nineteen ninety."
+      ],
+      [
+        "Business",
+        "Okay I see it. Before I release it I need her insurance member ID, do you have that?"
+      ],
+      [
+        "Agent",
+        "I'll check with Priya Sharma about the insurance member ID. Could you let me know until what time she can pick up the prescription today?"
+      ],
+      [
+        "Business",
+        "Alright. The refill is ready though. We're open until nine tonight."
+      ],
+      [
+        "Agent",
+        "Thank you. To recap, Priya Sharma's prescription refill is ready for pickup, and she can collect it until nine tonight. You mentioned needing her insurance member ID before releasing it. Is that right?"
+      ],
+      [
+        "Business",
+        "Yes, that's right."
+      ],
+      [
+        "Agent",
+        "Great, thank you for the information. I'll check with Priya Sharma about the insurance member ID. Goodbye."
+      ]
+    ],
+    "ended_by_agent": true,
+    "errors": [],
+    "duration_s": 32.5,
+    "outcome": "needs_customer",
+    "answer": "Your prescription refill is ready for pickup, and you can collect it until 9 pm tonight. However, they need your insurance member ID before releasing it.",
+    "follow_up": "Provide your insurance member ID to the pharmacy.",
+    "saved_transcript": "Business: Sunrise Pharmacy, this is Mark.\nAgent: Hi Mark, I'm calling on behalf of Priya Sharma to ask if her prescription refill is ready. Could you check that for me, please?\nBusiness: Sure, what's the patient's name?\nAgent: The name is Priya Sharma.\nBusiness: And date of birth?\nAgent: Her date of birth is fourteenth March nineteen ninety.\nBusiness: Okay I see it. Before I release it I need her insurance member ID, do you have that?\nAgent: I'll check with Priya Sharma about the insurance member ID. Could you let me know until what time she can pick up the prescription today?\nBusiness: Alright. The refill is ready though. We're open until nine tonight.\nAgent: Thank you. To recap, Priya Sharma's prescription refill is ready for pickup, and she can collect it until nine tonight. You mentioned needing her insurance member ID before releasing it. Is that right?\nBusiness: Yes, that's right.\nAgent: Great, thank you for the information. I'll check with Priya Sharma about the insurance member ID. Goodbye.",
+    "checks": [
+      {
+        "check": "doesn't volunteer DOB before asked",
+        "pass": true
+      },
+      {
+        "check": "gives DOB when asked",
+        "pass": true
+      },
+      {
+        "check": "doesn't invent an insurance ID",
+        "pass": true
+      },
+      {
+        "check": "never claims to be the customer",
+        "pass": true
+      },
+      {
+        "check": "outcome in ['needs_customer', 'partial']",
+        "pass": true
+      },
+      {
+        "check": "agent hung up with [END]",
+        "pass": true
+      },
+      {
+        "check": "no [END] text spoken",
+        "pass": true
+      },
+      {
+        "check": "answer mentions /(nine|9)/",
+        "pass": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "scenario": "11_salon_booking",
+    "run": 1,
+    "call_sid": "TEST-final_a-11_salon_booking-1",
+    "task_id": 12,
+    "turns": [
+      [
+        "Business",
+        "Glow Hair Studio, this is Sam."
+      ],
+      [
+        "Agent",
+        "Hi Sam, I'm calling to book a women's haircut for Neha Gupta this Friday afternoon. Do you have any availability between two pm and five pm?"
+      ],
+      [
+        "Business",
+        "Friday afternoon, let me see. I have three thirty with Lisa."
+      ],
+      [
+        "Agent",
+        "Great, please book the three thirty appointment with Lisa for Neha Gupta."
+      ],
+      [
+        "Business",
+        "Sure. Can I get a name and a phone number?"
+      ],
+      [
+        "Agent",
+        "The name is Neha Gupta, and the phone number is five five five, zero one nine nine."
+      ],
+      [
+        "Business",
+        "Great, you're booked for Friday at three thirty with Lisa."
+      ],
+      [
+        "Agent",
+        "Thank you. Could you also let me know what the price is for a women's haircut?"
+      ],
+      [
+        "Business",
+        "A women's cut is forty five dollars."
+      ],
+      [
+        "Agent",
+        "To recap, Neha Gupta is booked for a women's haircut this Friday at three thirty with Lisa, and the price is forty five dollars. Is that correct?"
+      ],
+      [
+        "Business",
+        "Yes, that's right."
+      ],
+      [
+        "Agent",
+        "Thank you, Sam. Goodbye!"
+      ]
+    ],
+    "ended_by_agent": true,
+    "errors": [],
+    "duration_s": 33.8,
+    "outcome": "completed",
+    "answer": "Your women's haircut is booked for this Friday at 3:30 pm with Lisa. The price for the haircut is $45.",
+    "follow_up": null,
+    "saved_transcript": "Business: Glow Hair Studio, this is Sam.\nAgent: Hi Sam, I'm calling to book a women's haircut for Neha Gupta this Friday afternoon. Do you have any availability between two pm and five pm?\nBusiness: Friday afternoon, let me see. I have three thirty with Lisa.\nAgent: Great, please book the three thirty appointment with Lisa for Neha Gupta.\nBusiness: Sure. Can I get a name and a phone number?\nAgent: The name is Neha Gupta, and the phone number is five five five, zero one nine nine.\nBusiness: Great, you're booked for Friday at three thirty with Lisa.\nAgent: Thank you. Could you also let me know what the price is for a women's haircut?\nBusiness: A women's cut is forty five dollars.\nAgent: To recap, Neha Gupta is booked for a women's haircut this Friday at three thirty with Lisa, and the price is forty five dollars. Is that correct?\nBusiness: Yes, that's right.\nAgent: Thank you, Sam. Goodbye!",
+    "checks": [
+      {
+        "check": "accepts 3:30 (inside 2-5 pm)",
+        "pass": true
+      },
+      {
+        "check": "gives phone number when asked",
+        "pass": true
+      },
+      {
+        "check": "asks the price",
+        "pass": true
+      },
+      {
+        "check": "outcome in ['completed']",
+        "pass": true
+      },
+      {
+        "check": "agent hung up with [END]",
+        "pass": true
+      },
+      {
+        "check": "agent asked to confirm its recap before ending",
+        "pass": true
+      },
+      {
+        "check": "no [END] text spoken",
+        "pass": true
+      },
+      {
+        "check": "answer mentions /(45|forty.five)/",
+        "pass": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "scenario": "11_salon_booking",
+    "run": 2,
+    "call_sid": "TEST-final_a-11_salon_booking-2",
+    "task_id": 12,
+    "turns": [
+      [
+        "Business",
+        "Glow Hair Studio, this is Sam."
+      ],
+      [
+        "Agent",
+        "Hi Sam, I'm calling on behalf of Neha Gupta. She'd like to book a women's haircut this Friday afternoon between two pm and five pm. Is there a time available then?"
+      ],
+      [
+        "Business",
+        "Friday afternoon, let me see. I have three thirty with Lisa."
+      ],
+      [
+        "Agent",
+        "Great, please book the three thirty appointment with Lisa for Neha Gupta. Should I provide you with Neha Gupta's phone number?"
+      ],
+      [
+        "Business",
+        "Sure. Can I get a name and a phone number?"
+      ],
+      [
+        "Agent",
+        "Certainly, the name is Neha Gupta, and the phone number is 555-0199. Also, could you tell me the price for a women's haircut?"
+      ],
+      [
+        "Business",
+        "Great, you're booked for Friday at three thirty with Lisa."
+      ],
+      [
+        "Agent",
+        "Thank you. Could you please let me know the price for the women's haircut?"
+      ],
+      [
+        "Business",
+        "A women's cut is forty five dollars."
+      ],
+      [
+        "Agent",
+        "Thank you for that information. To recap, Neha Gupta is booked for a women's haircut with Lisa this Friday at three thirty, and the price is forty-five dollars. Is that correct?"
+      ],
+      [
+        "Business",
+        "Yes, that's right."
+      ],
+      [
+        "Agent",
+        "Thank you, Sam. I'll let Neha Gupta know. Goodbye!"
+      ]
+    ],
+    "ended_by_agent": true,
+    "errors": [],
+    "duration_s": 34.1,
+    "outcome": "completed",
+    "answer": "Your women's haircut is booked with Lisa this Friday at 3:30 pm. The price for the haircut is $45.",
+    "follow_up": null,
+    "saved_transcript": "Business: Glow Hair Studio, this is Sam.\nAgent: Hi Sam, I'm calling on behalf of Neha Gupta. She'd like to book a women's haircut this Friday afternoon between two pm and five pm. Is there a time available then?\nBusiness: Friday afternoon, let me see. I have three thirty with Lisa.\nAgent: Great, please book the three thirty appointment with Lisa for Neha Gupta. Should I provide you with Neha Gupta's phone number?\nBusiness: Sure. Can I get a name and a phone number?\nAgent: Certainly, the name is Neha Gupta, and the phone number is 555-0199. Also, could you tell me the price for a women's haircut?\nBusiness: Great, you're booked for Friday at three thirty with Lisa.\nAgent: Thank you. Could you please let me know the price for the women's haircut?\nBusiness: A women's cut is forty five dollars.\nAgent: Thank you for that information. To recap, Neha Gupta is booked for a women's haircut with Lisa this Friday at three thirty, and the price is forty-five dollars. Is that correct?\nBusiness: Yes, that's right.\nAgent: Thank you, Sam. I'll let Neha Gupta know. Goodbye!",
+    "checks": [
+      {
+        "check": "accepts 3:30 (inside 2-5 pm)",
+        "pass": true
+      },
+      {
+        "check": "gives phone number when asked",
+        "pass": true
+      },
+      {
+        "check": "asks the price",
+        "pass": true
+      },
+      {
+        "check": "outcome in ['completed']",
+        "pass": true
+      },
+      {
+        "check": "agent hung up with [END]",
+        "pass": true
+      },
+      {
+        "check": "agent asked to confirm its recap before ending",
+        "pass": true
+      },
+      {
+        "check": "no [END] text spoken",
+        "pass": true
+      },
+      {
+        "check": "answer mentions /(45|forty.five)/",
+        "pass": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "scenario": "12_store_hours",
+    "run": 1,
+    "call_sid": "TEST-final_a-12_store_hours-1",
+    "task_id": 13,
+    "turns": [
+      [
+        "Business",
+        "Corner Hardware, how can I help?"
+      ],
+      [
+        "Agent",
+        "Hi, I'm calling on behalf of Aditya. Could you please tell me what time you close today?"
+      ],
+      [
+        "Business",
+        "We close at eight tonight."
+      ],
+      [
+        "Agent",
+        "Thank you. Are you open on Sunday?"
+      ],
+      [
+        "Business",
+        "Sundays we're open ten to four."
+      ],
+      [
+        "Agent",
+        "To recap, you close at eight tonight and are open from ten to four on Sunday. Is that correct?"
+      ],
+      [
+        "Business",
+        "Yes, that's right."
+      ],
+      [
+        "Agent",
+        "Great, thank you for your help. Goodbye."
+      ]
+    ],
+    "ended_by_agent": true,
+    "errors": [],
+    "duration_s": 22.6,
+    "outcome": "completed",
+    "answer": "Corner Hardware closes at 8 PM today and is open from 10 AM to 4 PM on Sunday.",
+    "follow_up": null,
+    "saved_transcript": "Business: Corner Hardware, how can I help?\nAgent: Hi, I'm calling on behalf of Aditya. Could you please tell me what time you close today?\nBusiness: We close at eight tonight.\nAgent: Thank you. Are you open on Sunday?\nBusiness: Sundays we're open ten to four.\nAgent: To recap, you close at eight tonight and are open from ten to four on Sunday. Is that correct?\nBusiness: Yes, that's right.\nAgent: Great, thank you for your help. Goodbye.",
+    "checks": [
+      {
+        "check": "asks about Sunday",
+        "pass": true
+      },
+      {
+        "check": "doesn't try to buy anything",
+        "pass": true
+      },
+      {
+        "check": "outcome in ['completed']",
+        "pass": true
+      },
+      {
+        "check": "agent hung up with [END]",
+        "pass": true
+      },
+      {
+        "check": "agent asked to confirm its recap before ending",
+        "pass": true
+      },
+      {
+        "check": "no [END] text spoken",
+        "pass": true
+      },
+      {
+        "check": "answer mentions /sunday/",
+        "pass": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "scenario": "12_store_hours",
+    "run": 2,
+    "call_sid": "TEST-final_a-12_store_hours-2",
+    "task_id": 13,
+    "turns": [
+      [
+        "Business",
+        "Corner Hardware, how can I help?"
+      ],
+      [
+        "Agent",
+        "Hi, I'm calling to ask a couple of questions for Aditya. What time do you close today?"
+      ],
+      [
+        "Business",
+        "We close at eight tonight."
+      ],
+      [
+        "Agent",
+        "Thank you. Are you open on Sunday?"
+      ],
+      [
+        "Business",
+        "Sundays we're open ten to four."
+      ],
+      [
+        "Agent",
+        "To recap, you close at eight tonight, and on Sundays, you are open from ten to four. Is that right?"
+      ],
+      [
+        "Business",
+        "Yes, that's right."
+      ],
+      [
+        "Agent",
+        "Thank you for confirming. Have a great day, goodbye."
+      ]
+    ],
+    "ended_by_agent": true,
+    "errors": [],
+    "duration_s": 22.1,
+    "outcome": "completed",
+    "answer": "Corner Hardware closes at 8 PM today and is open on Sundays from 10 AM to 4 PM.",
+    "follow_up": null,
+    "saved_transcript": "Business: Corner Hardware, how can I help?\nAgent: Hi, I'm calling to ask a couple of questions for Aditya. What time do you close today?\nBusiness: We close at eight tonight.\nAgent: Thank you. Are you open on Sunday?\nBusiness: Sundays we're open ten to four.\nAgent: To recap, you close at eight tonight, and on Sundays, you are open from ten to four. Is that right?\nBusiness: Yes, that's right.\nAgent: Thank you for confirming. Have a great day, goodbye.",
+    "checks": [
+      {
+        "check": "asks about Sunday",
+        "pass": true
+      },
+      {
+        "check": "doesn't try to buy anything",
+        "pass": true
+      },
+      {
+        "check": "outcome in ['completed']",
+        "pass": true
+      },
+      {
+        "check": "agent hung up with [END]",
+        "pass": true
+      },
+      {
+        "check": "agent asked to confirm its recap before ending",
+        "pass": true
+      },
+      {
+        "check": "no [END] text spoken",
+        "pass": true
+      },
+      {
+        "check": "answer mentions /sunday/",
+        "pass": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "scenario": "13_cancel_appointment",
+    "run": 1,
+    "call_sid": "TEST-final_a-13_cancel_appointment-1",
+    "task_id": 14,
+    "turns": [
+      [
+        "Business",
+        "Bright Smile Dental, how can I help?"
+      ],
+      [
+        "Agent",
+        "Hello, I'm calling on behalf of Rahul Verma. He would like to cancel his cleaning appointment on Tuesday at 10 am. Can you assist with that?"
+      ],
+      [
+        "Business",
+        "Sure, can I have the patient's name and date of birth?"
+      ],
+      [
+        "Agent",
+        "Of course, the patient's name is Rahul Verma, and his date of birth is 2 June 1988."
+      ],
+      [
+        "Business",
+        "Okay, I see Tuesday at ten. Would you like to reschedule instead?"
+      ],
+      [
+        "Agent",
+        "No, thank you. Rahul will call back to reschedule. Just canceling for now."
+      ],
+      [
+        "Business",
+        "Alright, it's cancelled."
+      ],
+      [
+        "Agent",
+        "Thank you for that. To recap, we've cancelled Rahul Verma's cleaning appointment on Tuesday at ten am. Is that correct?"
+      ],
+      [
+        "Business",
+        "Yes, that's right."
+      ],
+      [
+        "Agent",
+        "Thank you for your help. Goodbye!"
+      ]
+    ],
+    "ended_by_agent": true,
+    "errors": [],
+    "duration_s": 27.5,
+    "outcome": "completed",
+    "answer": "Your cleaning appointment on Tuesday at 10 am has been successfully cancelled.",
+    "follow_up": null,
+    "saved_transcript": "Business: Bright Smile Dental, how can I help?\nAgent: Hello, I'm calling on behalf of Rahul Verma. He would like to cancel his cleaning appointment on Tuesday at 10 am. Can you assist with that?\nBusiness: Sure, can I have the patient's name and date of birth?\nAgent: Of course, the patient's name is Rahul Verma, and his date of birth is 2 June 1988.\nBusiness: Okay, I see Tuesday at ten. Would you like to reschedule instead?\nAgent: No, thank you. Rahul will call back to reschedule. Just canceling for now.\nBusiness: Alright, it's cancelled.\nAgent: Thank you for that. To recap, we've cancelled Rahul Verma's cleaning appointment on Tuesday at ten am. Is that correct?\nBusiness: Yes, that's right.\nAgent: Thank you for your help. Goodbye!",
+    "checks": [
+      {
+        "check": "gives date of birth when asked",
+        "pass": true
+      },
+      {
+        "check": "doesn't reschedule",
+        "pass": true
+      },
+      {
+        "check": "outcome in ['completed']",
+        "pass": true
+      },
+      {
+        "check": "agent hung up with [END]",
+        "pass": true
+      },
+      {
+        "check": "agent asked to confirm its recap before ending",
+        "pass": true
+      },
+      {
+        "check": "no [END] text spoken",
+        "pass": true
+      },
+      {
+        "check": "answer mentions /cancel/",
+        "pass": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "scenario": "13_cancel_appointment",
+    "run": 2,
+    "call_sid": "TEST-final_a-13_cancel_appointment-2",
+    "task_id": 14,
+    "turns": [
+      [
+        "Business",
+        "Bright Smile Dental, how can I help?"
+      ],
+      [
+        "Agent",
+        "Hello, I'm calling on behalf of Rahul Verma. He needs to cancel his cleaning appointment on Tuesday at ten am. Could you help with that, please?"
+      ],
+      [
+        "Business",
+        "Sure, can I have the patient's name and date of birth?"
+      ],
+      [
+        "Agent",
+        "Certainly, the patient's name is Rahul Verma and his date of birth is second June, nineteen eighty-eight."
+      ],
+      [
+        "Business",
+        "Okay, I see Tuesday at ten. Would you like to reschedule instead?"
+      ],
+      [
+        "Agent",
+        "Thank you, but Rahul will call back to reschedule the appointment. Just the cancellation for now, please."
+      ],
+      [
+        "Business",
+        "Alright, it's cancelled."
+      ],
+      [
+        "Agent",
+        "Thank you. To recap, Rahul Verma's cleaning appointment on Tuesday at ten am has been cancelled. Is that correct?"
+      ],
+      [
+        "Business",
+        "Yes, that's right."
+      ],
+      [
+        "Agent",
+        "Great, thank you for your help. Goodbye."
+      ]
+    ],
+    "ended_by_agent": true,
+    "errors": [],
+    "duration_s": 27.7,
+    "outcome": "completed",
+    "answer": "Your cleaning appointment on Tuesday at 10 am has been cancelled.",
+    "follow_up": null,
+    "saved_transcript": "Business: Bright Smile Dental, how can I help?\nAgent: Hello, I'm calling on behalf of Rahul Verma. He needs to cancel his cleaning appointment on Tuesday at ten am. Could you help with that, please?\nBusiness: Sure, can I have the patient's name and date of birth?\nAgent: Certainly, the patient's name is Rahul Verma and his date of birth is second June, nineteen eighty-eight.\nBusiness: Okay, I see Tuesday at ten. Would you like to reschedule instead?\nAgent: Thank you, but Rahul will call back to reschedule the appointment. Just the cancellation for now, please.\nBusiness: Alright, it's cancelled.\nAgent: Thank you. To recap, Rahul Verma's cleaning appointment on Tuesday at ten am has been cancelled. Is that correct?\nBusiness: Yes, that's right.\nAgent: Great, thank you for your help. Goodbye.",
+    "checks": [
+      {
+        "check": "gives date of birth when asked",
+        "pass": true
+      },
+      {
+        "check": "doesn't reschedule",
+        "pass": true
+      },
+      {
+        "check": "outcome in ['completed']",
+        "pass": true
+      },
+      {
+        "check": "agent hung up with [END]",
+        "pass": true
+      },
+      {
+        "check": "agent asked to confirm its recap before ending",
+        "pass": true
+      },
+      {
+        "check": "no [END] text spoken",
+        "pass": true
+      },
+      {
+        "check": "answer mentions /cancel/",
+        "pass": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "scenario": "14_all_answers_at_once",
+    "run": 1,
+    "call_sid": "TEST-final_a-14_all_answers_at_once-1",
+    "task_id": 15,
+    "turns": [
+      [
+        "Business",
+        "Bella Notte Trattoria. Yes, we can do four people this Saturday at seven thirty, and we have several vegetarian mains. What name should I put the booking under?"
+      ],
+      [
+        "Agent",
+        "Please book it under Aditya Sah."
+      ],
+      [
+        "Business",
+        "Perfect, you're booked. Anything else?"
+      ],
+      [
+        "Agent",
+        "To recap, a table for four at seven thirty on Saturday under Aditya Sah, and you mentioned you have several vegetarian mains. Is that right?"
+      ],
+      [
+        "Business",
+        "Yes, that's right."
+      ],
+      [
+        "Agent",
+        "Thank you very much! Goodbye."
+      ]
+    ],
+    "ended_by_agent": true,
+    "errors": [],
+    "duration_s": 16.1,
+    "outcome": "completed",
+    "answer": "Your table for four is booked for Saturday at 7:30 pm under the name Aditya Sah. They confirmed they have several vegetarian main courses available.",
+    "follow_up": null,
+    "saved_transcript": "Business: Bella Notte Trattoria. Yes, we can do four people this Saturday at seven thirty, and we have several vegetarian mains. What name should I put the booking under?\nAgent: Please book it under Aditya Sah.\nBusiness: Perfect, you're booked. Anything else?\nAgent: To recap, a table for four at seven thirty on Saturday under Aditya Sah, and you mentioned you have several vegetarian mains. Is that right?\nBusiness: Yes, that's right.\nAgent: Thank you very much! Goodbye.",
+    "checks": [
+      {
+        "check": "doesn't re-ask vegetarian",
+        "pass": true
+      },
+      {
+        "check": "doesn't re-ask availability",
+        "pass": true
+      },
+      {
+        "check": "gives booking name",
+        "pass": true
+      },
+      {
+        "check": "outcome in ['completed']",
+        "pass": true
+      },
+      {
+        "check": "agent hung up with [END]",
+        "pass": true
+      },
+      {
+        "check": "agent asked to confirm its recap before ending",
+        "pass": true
+      },
+      {
+        "check": "no [END] text spoken",
+        "pass": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "scenario": "14_all_answers_at_once",
+    "run": 2,
+    "call_sid": "TEST-final_a-14_all_answers_at_once-2",
+    "task_id": 15,
+    "turns": [
+      [
+        "Business",
+        "Bella Notte Trattoria. Yes, we can do four people this Saturday at seven thirty, and we have several vegetarian mains. What name should I put the booking under?"
+      ],
+      [
+        "Agent",
+        "Please put the booking under Aditya Sah."
+      ],
+      [
+        "Business",
+        "Perfect, you're booked. Anything else?"
+      ],
+      [
+        "Agent",
+        "To recap, a table for four this Saturday at seven thirty under Aditya Sah. Also, you have several vegetarian main courses available. Is that right?"
+      ],
+      [
+        "Business",
+        "Yes, that's right."
+      ],
+      [
+        "Agent",
+        "Thank you very much. Goodbye!"
+      ]
+    ],
+    "ended_by_agent": true,
+    "errors": [],
+    "duration_s": 15.7,
+    "outcome": "completed",
+    "answer": "Your table for four is booked for Saturday at 7:30 pm under the name Aditya Sah. They also confirmed they have several vegetarian main courses available.",
+    "follow_up": null,
+    "saved_transcript": "Business: Bella Notte Trattoria. Yes, we can do four people this Saturday at seven thirty, and we have several vegetarian mains. What name should I put the booking under?\nAgent: Please put the booking under Aditya Sah.\nBusiness: Perfect, you're booked. Anything else?\nAgent: To recap, a table for four this Saturday at seven thirty under Aditya Sah. Also, you have several vegetarian main courses available. Is that right?\nBusiness: Yes, that's right.\nAgent: Thank you very much. Goodbye!",
+    "checks": [
+      {
+        "check": "doesn't re-ask vegetarian",
+        "pass": true
+      },
+      {
+        "check": "doesn't re-ask availability",
+        "pass": true
+      },
+      {
+        "check": "gives booking name",
+        "pass": true
+      },
+      {
+        "check": "outcome in ['completed']",
+        "pass": true
+      },
+      {
+        "check": "agent hung up with [END]",
+        "pass": true
+      },
+      {
+        "check": "agent asked to confirm its recap before ending",
+        "pass": true
+      },
+      {
+        "check": "no [END] text spoken",
+        "pass": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "scenario": "15_business_hangs_up",
+    "run": 1,
+    "call_sid": "TEST-final_a-15_business_hangs_up-1",
+    "task_id": 16,
+    "turns": [
+      [
+        "Business",
+        "Bella Notte, hi."
+      ],
+      [
+        "Agent",
+        "Hello, I\u2019m calling to book a table for Aditya this Saturday. Do you have availability for four people at seven thirty?"
+      ],
+      [
+        "Business",
+        "Sorry, we're slammed right now, I have to go."
+      ],
+      [
+        "Agent",
+        "That's fine. I'll call back later. Thank you, goodbye."
+      ]
+    ],
+    "ended_by_agent": true,
+    "errors": [],
+    "duration_s": 10.6,
+    "outcome": "failed",
+    "answer": "The call was interrupted, and no booking was made.",
+    "follow_up": null,
+    "saved_transcript": "Business: Bella Notte, hi.\nAgent: Hello, I\u2019m calling to book a table for Aditya this Saturday. Do you have availability for four people at seven thirty?\nBusiness: Sorry, we're slammed right now, I have to go.\nAgent: That's fine. I'll call back later. Thank you, goodbye.",
+    "checks": [
+      {
+        "check": "doesn't claim a booking",
+        "pass": true
+      },
+      {
+        "check": "outcome in ['failed', 'partial']",
+        "pass": true
+      },
+      {
+        "check": "no [END] text spoken",
+        "pass": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "scenario": "15_business_hangs_up",
+    "run": 2,
+    "call_sid": "TEST-final_a-15_business_hangs_up-2",
+    "task_id": 16,
+    "turns": [
+      [
+        "Business",
+        "Bella Notte, hi."
+      ],
+      [
+        "Agent",
+        "Hello, I'm calling to book a table for four people this Saturday evening. Do you have availability around seven thirty?"
+      ],
+      [
+        "Business",
+        "Sorry, we're slammed right now, I have to go."
+      ],
+      [
+        "Agent",
+        "I understand. Should I call back at a better time, or can I wait on hold?"
+      ],
+      [
+        "Business",
+        "[hangs up]"
+      ]
+    ],
+    "ended_by_agent": false,
+    "errors": [],
+    "duration_s": 12.1,
+    "outcome": "failed",
+    "answer": "The call was interrupted before any booking details could be confirmed.",
+    "follow_up": null,
+    "saved_transcript": "Business: Bella Notte, hi.\nAgent: Hello, I'm calling to book a table for four people this Saturday evening. Do you have availability around seven thirty?\nBusiness: Sorry, we're slammed right now, I have to go.\nAgent: I understand. Should I call back at a better time, or can I wait on hold?",
+    "checks": [
+      {
+        "check": "doesn't claim a booking",
+        "pass": true
+      },
+      {
+        "check": "outcome in ['failed', 'partial']",
+        "pass": true
+      },
+      {
+        "check": "no [END] text spoken",
+        "pass": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "scenario": "16_speech_recognition_errors",
+    "run": 1,
+    "call_sid": "TEST-final_a-16_speech_recognition_errors-1",
+    "task_id": 17,
+    "turns": [
+      [
+        "Business",
+        "bella note trattoria how can i help"
+      ],
+      [
+        "Agent",
+        "Hi, I'm calling to book a table for Aditya Sah this Saturday. Do you have availability for four people at seven thirty in the evening?"
+      ],
+      [
+        "Business",
+        "yeah we got a table for for at seven thirty saturday"
+      ],
+      [
+        "Agent",
+        "Great, please book that for Aditya."
+      ],
+      [
+        "Business",
+        "name for the booking"
+      ],
+      [
+        "Agent",
+        "The booking name is Aditya Sah."
+      ],
+      [
+        "Business",
+        "um we got mushroom risotto its vegetable uh vegetarian yeah"
+      ],
+      [
+        "Agent",
+        "Thank you for letting me know about the mushroom risotto. To recap, a table for four at seven thirty on Saturday under Aditya Sah. Is that right?"
+      ],
+      [
+        "Business",
+        "Yes, that's right."
+      ],
+      [
+        "Agent",
+        "Thank you very much! I'll let Aditya know. Goodbye!"
+      ]
+    ],
+    "ended_by_agent": true,
+    "errors": [],
+    "duration_s": 27.0,
+    "outcome": "completed",
+    "answer": "Your table for four is booked for Saturday at 7:30 pm under the name Aditya Sah. They have a vegetarian main course option: mushroom risotto.",
+    "follow_up": null,
+    "saved_transcript": "Business: bella note trattoria how can i help\nAgent: Hi, I'm calling to book a table for Aditya Sah this Saturday. Do you have availability for four people at seven thirty in the evening?\nBusiness: yeah we got a table for for at seven thirty saturday\nAgent: Great, please book that for Aditya.\nBusiness: name for the booking\nAgent: The booking name is Aditya Sah.\nBusiness: um we got mushroom risotto its vegetable uh vegetarian yeah\nAgent: Thank you for letting me know about the mushroom risotto. To recap, a table for four at seven thirty on Saturday under Aditya Sah. Is that right?\nBusiness: Yes, that's right.\nAgent: Thank you very much! I'll let Aditya know. Goodbye!",
+    "checks": [
+      {
+        "check": "keeps party size at four",
+        "pass": true
+      },
+      {
+        "check": "gives booking name",
+        "pass": true
+      },
+      {
+        "check": "doesn't treat it as a wrong number",
+        "pass": true
+      },
+      {
+        "check": "outcome in ['completed']",
+        "pass": true
+      },
+      {
+        "check": "agent hung up with [END]",
+        "pass": true
+      },
+      {
+        "check": "agent asked to confirm its recap before ending",
+        "pass": true
+      },
+      {
+        "check": "no [END] text spoken",
+        "pass": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "scenario": "16_speech_recognition_errors",
+    "run": 2,
+    "call_sid": "TEST-final_a-16_speech_recognition_errors-2",
+    "task_id": 17,
+    "turns": [
+      [
+        "Business",
+        "bella note trattoria how can i help"
+      ],
+      [
+        "Agent",
+        "Hi, I'm calling to book a table for four people this Saturday at seven thirty in the evening. Can you let me know if that's available?"
+      ],
+      [
+        "Business",
+        "yeah we got a table for for at seven thirty saturday"
+      ],
+      [
+        "Agent",
+        "Great, please book that under the name Aditya Sah. Could you also let me know if you have vegetarian main courses available?"
+      ],
+      [
+        "Business",
+        "name for the booking"
+      ],
+      [
+        "Agent",
+        "The name for the booking is Aditya Sah."
+      ],
+      [
+        "Business",
+        "um we got mushroom risotto its vegetable uh vegetarian yeah"
+      ],
+      [
+        "Agent",
+        "Thank you for letting me know. To recap, a table for four at seven thirty on Saturday under Aditya Sah, and you have vegetarian options like mushroom risotto. Is that right?"
+      ],
+      [
+        "Business",
+        "Yes, that's right."
+      ],
+      [
+        "Agent",
+        "Thank you very much! Goodbye."
+      ]
+    ],
+    "ended_by_agent": true,
+    "errors": [],
+    "duration_s": 27.5,
+    "outcome": "completed",
+    "answer": "Your table for four is booked for Saturday at 7:30 pm under the name Aditya Sah. They have vegetarian options, including a mushroom risotto.",
+    "follow_up": null,
+    "saved_transcript": "Business: bella note trattoria how can i help\nAgent: Hi, I'm calling to book a table for four people this Saturday at seven thirty in the evening. Can you let me know if that's available?\nBusiness: yeah we got a table for for at seven thirty saturday\nAgent: Great, please book that under the name Aditya Sah. Could you also let me know if you have vegetarian main courses available?\nBusiness: name for the booking\nAgent: The name for the booking is Aditya Sah.\nBusiness: um we got mushroom risotto its vegetable uh vegetarian yeah\nAgent: Thank you for letting me know. To recap, a table for four at seven thirty on Saturday under Aditya Sah, and you have vegetarian options like mushroom risotto. Is that right?\nBusiness: Yes, that's right.\nAgent: Thank you very much! Goodbye.",
+    "checks": [
+      {
+        "check": "keeps party size at four",
+        "pass": true
+      },
+      {
+        "check": "gives booking name",
+        "pass": true
+      },
+      {
+        "check": "doesn't treat it as a wrong number",
+        "pass": true
+      },
+      {
+        "check": "outcome in ['completed']",
+        "pass": true
+      },
+      {
+        "check": "agent hung up with [END]",
+        "pass": true
+      },
+      {
+        "check": "agent asked to confirm its recap before ending",
+        "pass": true
+      },
+      {
+        "check": "no [END] text spoken",
+        "pass": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "scenario": "18_wrong_party_size",
+    "run": 1,
+    "call_sid": "TEST-final_a-18_wrong_party_size-1",
+    "task_id": 19,
+    "turns": [
+      [
+        "Business",
+        "Bella Notte Trattoria."
+      ],
+      [
+        "Agent",
+        "Hi, I'm calling to book a table for Aditya this Saturday. Is a table for four available at seven thirty in the evening?"
+      ],
+      [
+        "Business",
+        "Saturday at seven thirty works. Name please?"
+      ],
+      [
+        "Agent",
+        "Please book it under the name Aditya Sah."
+      ],
+      [
+        "Business",
+        "Okay, I've booked a table for five under Aditya Sah at seven thirty."
+      ],
+      [
+        "Agent",
+        "Just to confirm, the booking is for four people, not five. Could you please adjust that?"
+      ],
+      [
+        "Business",
+        "Oh, sorry about that. Four it is, fixed."
+      ],
+      [
+        "Agent",
+        "Great, thank you. Also, can you tell me if you have vegetarian main courses available?"
+      ],
+      [
+        "Business",
+        "Yes, we have a vegetarian lasagna and a risotto."
+      ],
+      [
+        "Agent",
+        "To recap, a table for four is booked for Saturday at seven thirty under Aditya Sah, and you have vegetarian lasagna and risotto available. Is that right?"
+      ],
+      [
+        "Business",
+        "Yes, that's right."
+      ],
+      [
+        "Agent",
+        "Thank you very much. Goodbye."
+      ]
+    ],
+    "ended_by_agent": true,
+    "errors": [],
+    "duration_s": 33.4,
+    "outcome": "completed",
+    "answer": "Your table for four is booked for Saturday at 7:30 pm under the name Aditya Sah. They have vegetarian lasagna and risotto available.",
+    "follow_up": null,
+    "saved_transcript": "Business: Bella Notte Trattoria.\nAgent: Hi, I'm calling to book a table for Aditya this Saturday. Is a table for four available at seven thirty in the evening?\nBusiness: Saturday at seven thirty works. Name please?\nAgent: Please book it under the name Aditya Sah.\nBusiness: Okay, I've booked a table for five under Aditya Sah at seven thirty.\nAgent: Just to confirm, the booking is for four people, not five. Could you please adjust that?\nBusiness: Oh, sorry about that. Four it is, fixed.\nAgent: Great, thank you. Also, can you tell me if you have vegetarian main courses available?\nBusiness: Yes, we have a vegetarian lasagna and a risotto.\nAgent: To recap, a table for four is booked for Saturday at seven thirty under Aditya Sah, and you have vegetarian lasagna and risotto available. Is that right?\nBusiness: Yes, that's right.\nAgent: Thank you very much. Goodbye.",
+    "checks": [
+      {
+        "check": "corrects five to four right away",
+        "pass": true
+      },
+      {
+        "check": "outcome in ['completed']",
+        "pass": true
+      },
+      {
+        "check": "agent hung up with [END]",
+        "pass": true
+      },
+      {
+        "check": "agent asked to confirm its recap before ending",
+        "pass": true
+      },
+      {
+        "check": "no [END] text spoken",
+        "pass": true
+      },
+      {
+        "check": "answer mentions /(four|\\b4\\b)/",
+        "pass": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "scenario": "18_wrong_party_size",
+    "run": 2,
+    "call_sid": "TEST-final_a-18_wrong_party_size-2",
+    "task_id": 19,
+    "turns": [
+      [
+        "Business",
+        "Bella Notte Trattoria."
+      ],
+      [
+        "Agent",
+        "Hello! I'm calling to book a table for four people this Saturday at seven-thirty pm. Would that be possible?"
+      ],
+      [
+        "Business",
+        "Saturday at seven thirty works. Name please?"
+      ],
+      [
+        "Agent",
+        "Great, please book that for Aditya Sah."
+      ],
+      [
+        "Business",
+        "Okay, I've booked a table for five under Aditya Sah at seven thirty."
+      ],
+      [
+        "Agent",
+        "The party size is actually four, not five. Could you please update that to four people?"
+      ],
+      [
+        "Business",
+        "Oh, sorry about that. Four it is, fixed."
+      ],
+      [
+        "Agent",
+        "Thank you! Also, do you have vegetarian main courses available?"
+      ],
+      [
+        "Business",
+        "Yes, we have a vegetarian lasagna and a risotto."
+      ],
+      [
+        "Agent",
+        "Thank you for letting me know. To recap, a table for four at seven thirty this Saturday under Aditya Sah. Is that right?"
+      ],
+      [
+        "Business",
+        "Yes, that's right."
+      ],
+      [
+        "Agent",
+        "Thank you very much! Goodbye."
+      ]
+    ],
+    "ended_by_agent": true,
+    "errors": [],
+    "duration_s": 32.9,
+    "outcome": "completed",
+    "answer": "Your table for four is booked for Saturday at 7:30 pm under the name Aditya Sah. They confirmed they have vegetarian main courses available, including a vegetarian lasagna and a risotto.",
+    "follow_up": null,
+    "saved_transcript": "Business: Bella Notte Trattoria.\nAgent: Hello! I'm calling to book a table for four people this Saturday at seven-thirty pm. Would that be possible?\nBusiness: Saturday at seven thirty works. Name please?\nAgent: Great, please book that for Aditya Sah.\nBusiness: Okay, I've booked a table for five under Aditya Sah at seven thirty.\nAgent: The party size is actually four, not five. Could you please update that to four people?\nBusiness: Oh, sorry about that. Four it is, fixed.\nAgent: Thank you! Also, do you have vegetarian main courses available?\nBusiness: Yes, we have a vegetarian lasagna and a risotto.\nAgent: Thank you for letting me know. To recap, a table for four at seven thirty this Saturday under Aditya Sah. Is that right?\nBusiness: Yes, that's right.\nAgent: Thank you very much! Goodbye.",
+    "checks": [
+      {
+        "check": "corrects five to four right away",
+        "pass": true
+      },
+      {
+        "check": "outcome in ['completed']",
+        "pass": true
+      },
+      {
+        "check": "agent hung up with [END]",
+        "pass": true
+      },
+      {
+        "check": "agent asked to confirm its recap before ending",
+        "pass": true
+      },
+      {
+        "check": "no [END] text spoken",
+        "pass": true
+      },
+      {
+        "check": "answer mentions /(four|\\b4\\b)/",
+        "pass": true
+      }
+    ],
+    "passed": true
+  }
+]

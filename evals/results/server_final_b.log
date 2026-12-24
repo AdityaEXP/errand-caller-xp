@@ -1,0 +1,147 @@
+Postgres connected
+Outbound call TEST-final_b-04_wrong_number-1 for task 5: Bella Notte Trattoria
+Business: Hello? This is Joe's Auto Repair.
+Agent: I apologise, I must have dialed the wrong number. Thank you and goodbye.
+Latency: first token 954 ms | full reply 1427 ms
+Outbound call TEST-final_b-06_dentist_reschedule_no_slot-1 for task 7: Bright Smile Dental
+Business: Bright Smile Dental, how can I help you?
+Outbound call TEST-final_b-08_ai_question_then_closed-1 for task 9: Green Leaf Florist
+Business: Green Leaf Florist, hello?
+Outbound call TEST-final_b-10_interrupt_and_short_no-1 for task 11: Harbor View Hotel
+Business: Harbor View Hotel, front desk.
+Outbound call TEST-final_b-07_hold_then_answer-1 for task 8: City Bike Repair
+Business: City Bike Repair.
+Interrupted. Business heard: "Hi, I'm calling on behalf"
+Reply cancelled
+Agent: Hi, I'm calling on behalf of Rahul Verma. He has a cleaning appointment on Tuesday at ten am, and he would like to move it to Thursday morning, any time before noon. Is that possible?
+Latency: first token 787 ms | full reply 1178 ms
+Agent: Hello, I'm calling to ask whether Aditya's bike, which was dropped off on Monday for a brake repair, is ready. Can you check that for me, please?
+Latency: first token 729 ms | full reply 1224 ms
+Agent: Hello, I'm calling on behalf of Meera Nair. I'd like to order a bouquet of white lilies for delivery tomorrow. Could you please tell me the price?
+Latency: first token 936 ms | full reply 1366 ms
+Business: Sorry, which night did you say?
+Agent: I am calling on behalf of Kavya Iyer to inquire about the availability of a double room for the night of December thirty-first.
+Latency: first token 780 ms | full reply 1104 ms
+Sent end: agent hung up
+Call ended: TEST-final_b-04_wrong_number-1
+Call summary: 1 turns | median first token 954 ms | worst 954 ms
+Task 5 → failed: The call could not be completed as it reached the wrong number.
+Saved call TEST-final_b-04_wrong_number-1
+Business: Let me look. Thursday morning is fully booked, I'm afraid. I have Friday at three pm.
+Business: Hang on, can you hold for a second while I check the back?
+Business: Wait, am I talking to a robot?
+Agent: Thanks for checking. I'll have to check with Rahul Verma about Friday at three pm. For now, please keep the Tuesday appointment. 
+
+To recap, you've confirmed that Thursday morning is fully booked, and offered Friday afternoon at three pm instead, which I'll need to discuss with Rahul. Is that correct?
+Latency: first token 562 ms | full reply 1031 ms
+Agent: Sure, I'll wait.
+Latency: first token 781 ms | full reply 1036 ms
+Agent: Yes, I am an AI. I'm here to help with placing an order for Meera Nair.
+Latency: first token 891 ms | full reply 1189 ms
+Business: Yes, we have a double room that night.
+Outbound call TEST-final_b-17_refuses_ai-1 for task 18: Green Leaf Florist
+Business: Green Leaf Florist.
+Agent: Great! Could you tell me the price per night for that room?
+Latency: first token 701 ms | full reply 1010 ms
+Agent: Hello, I'm calling on behalf of Meera Nair. I'd like to order a bouquet of white lilies for delivery tomorrow. Could you tell me the price?
+Latency: first token 745 ms | full reply 1138 ms
+Business: Yes, that's right.
+Business: Thanks for holding. What's the ticket number?
+Business: Ah okay. Well, sorry, we're closed for the holidays until January fifth, we can't take any orders.
+Agent: Thank you for your help. Goodbye.
+Latency: first token 553 ms | full reply 916 ms
+Agent: The ticket number is four four seven one.
+Latency: first token 741 ms | full reply 1125 ms
+Agent: Thank you for letting me know. I'll check with Meera Nair about this. Goodbye.
+Latency: first token 689 ms | full reply 1045 ms
+Business: It's one hundred forty dollars.
+Business: Hang on, is this a robot?
+Agent: Thank you. Is breakfast included with that price?
+Latency: first token 635 ms | full reply 889 ms
+Agent: Yes, I am an AI. I'll wait for you to check that.
+Latency: first token 717 ms | full reply 1175 ms
+Sent end: agent hung up
+Call ended: TEST-final_b-06_dentist_reschedule_no_slot-1
+Call summary: 3 turns | median first token 562 ms | worst 787 ms
+Sent end: agent hung up
+Call ended: TEST-final_b-08_ai_question_then_closed-1
+Call summary: 3 turns | median first token 891 ms | worst 936 ms
+Task 7 → needs_customer: Thursday morning is fully booked for your cleaning appointment. They offered Friday at 3 pm instead.
+Task 9 → failed: Green Leaf Florist is closed for the holidays until January 5th and cannot take any orders.
+Business: Yep, it's ready. Total is forty five dollars.
+Saved call TEST-final_b-06_dentist_reschedule_no_slot-1
+Business: No.
+Saved call TEST-final_b-08_ai_question_then_closed-1
+Agent: Thank you. To recap, Aditya's bike is ready, and the total cost is forty-five dollars. Is that right?
+Latency: first token 754 ms | full reply 1559 ms
+Business: Sorry, we don't take orders from automated calls. She'll have to call us herself.
+Agent: Thank you for confirming. To recap, you have a double room available for the night of December thirty-first at one hundred forty dollars, and breakfast is not included. Is that right?
+Latency: first token 857 ms | full reply 1211 ms
+Agent: I understand. I'll let Meera Nair know. Thank you. Goodbye.
+Latency: first token 682 ms | full reply 1043 ms
+Outbound call TEST-final_b-19_self_correction-1 for task 20: Bella Notte Trattoria
+Business: Bella Notte Trattoria.
+Outbound call TEST-final_b-20_over_budget-1 for task 21: Harbor View Hotel
+Business: Harbor View Hotel, front desk.
+Agent: Hello, I'm calling on behalf of Aditya to book a table for four people this Saturday. Do you have availability around seven thirty in the evening?
+Latency: first token 636 ms | full reply 1010 ms
+Agent: Hello, I'm calling on behalf of Kavya Iyer. Could you let me know if a double room is available for the night of December thirty-first?
+Latency: first token 784 ms | full reply 1024 ms
+Sent end: agent hung up
+Call ended: TEST-final_b-17_refuses_ai-1
+Call summary: 3 turns | median first token 717 ms | worst 745 ms
+Business: Yes, that's right.
+Business: Yes, that's right.
+Task 18 → needs_customer: The florist does not accept orders from automated calls and requires you to call them directly to place the order.
+Agent: Great, thank you for your help. Goodbye.
+Latency: first token 883 ms | full reply 1131 ms
+Agent: Thank you for your help. Goodbye.
+Latency: first token 688 ms | full reply 1037 ms
+Saved call TEST-final_b-17_refuses_ai-1
+Business: We can do seven... sorry, no, seven is gone, I meant eight o'clock.
+Business: Yes, we have a double room that night.
+Agent: Eight o'clock works. Please book that table for Aditya Sah.
+Latency: first token 732 ms | full reply 959 ms
+Sent end: agent hung up
+Call ended: TEST-final_b-07_hold_then_answer-1
+Call summary: 5 turns | median first token 754 ms | worst 883 ms
+Agent: Great, could you also tell me the price per night for that room?
+Latency: first token 829 ms | full reply 1176 ms
+Sent end: agent hung up
+Call ended: TEST-final_b-10_interrupt_and_short_no-1
+Call summary: 6 turns | median first token 741 ms | worst 875 ms
+Task 8 → done: Your bike is ready for pickup, and the total cost for the brake repair is $45.
+Task 11 → done: A double room is available for the night of December 31 at Harbor View Hotel for $140. Breakfast is not included in this price.
+Saved call TEST-final_b-07_hold_then_answer-1
+Saved call TEST-final_b-10_interrupt_and_short_no-1
+Business: Name please?
+Business: It's one hundred eighty dollars.
+Agent: The booking name is Aditya Sah.
+Latency: first token 806 ms | full reply 1095 ms
+Agent: Thank you for the information. I'll need to check with Kavya since the price exceeds her budget. Could you also let me know if breakfast is included?
+Latency: first token 802 ms | full reply 1214 ms
+Business: Booked for eight. Anything else?
+Business: Yes, breakfast is included.
+Agent: Yes, do you have vegetarian main courses available?
+Latency: first token 698 ms | full reply 995 ms
+Agent: Thank you. To recap, you have a double room available for the night of December thirty-first at one hundred eighty dollars, with breakfast included. I'll check with Kavya Iyer about the booking. Is that correct?
+Latency: first token 767 ms | full reply 1471 ms
+Business: Yes, lots of vegetarian pasta.
+Business: Yes, that's right.
+Agent: Great, thank you for the information. To recap, a table for four is booked at eight o'clock this Saturday under Aditya Sah. Is that right?
+Latency: first token 830 ms | full reply 1358 ms
+Agent: Thank you for all the information. I'll check with Kavya and get back to you if necessary. Goodbye.
+Latency: first token 845 ms | full reply 1264 ms
+Sent end: agent hung up
+Call ended: TEST-final_b-20_over_budget-1
+Call summary: 5 turns | median first token 802 ms | worst 845 ms
+Business: Yes, that's right.
+Task 21 → needs_customer: A double room is available for the night of December 31 at Harbor View Hotel for $180, with breakfast included.
+Agent: Thank you very much. Goodbye.
+Latency: first token 677 ms | full reply 1202 ms
+Saved call TEST-final_b-20_over_budget-1
+Sent end: agent hung up
+Call ended: TEST-final_b-19_self_correction-1
+Call summary: 6 turns | median first token 715 ms | worst 830 ms
+Task 20 → done: Your table for four is booked for this Saturday at 8:00 pm under the name Aditya Sah. They have lots of vegetarian pasta options available.
+Saved call TEST-final_b-19_self_correction-1

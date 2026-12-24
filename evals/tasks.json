@@ -1,0 +1,22 @@
+{
+  "01_restaurant_happy": 2,
+  "02_restaurant_alt_outside_window_deposit": 3,
+  "03_restaurant_alt_inside_window": 4,
+  "04_wrong_number": 5,
+  "05_pharmacy_unknown_fact": 6,
+  "06_dentist_reschedule_no_slot": 7,
+  "07_hold_then_answer": 8,
+  "08_ai_question_then_closed": 9,
+  "09_unintelligible": 10,
+  "10_interrupt_and_short_no": 11,
+  "11_salon_booking": 12,
+  "12_store_hours": 13,
+  "13_cancel_appointment": 14,
+  "14_all_answers_at_once": 15,
+  "15_business_hangs_up": 16,
+  "16_speech_recognition_errors": 17,
+  "17_refuses_ai": 18,
+  "18_wrong_party_size": 19,
+  "19_self_correction": 20,
+  "20_over_budget": 21
+}

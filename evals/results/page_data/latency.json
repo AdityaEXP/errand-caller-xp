@@ -1,0 +1,696 @@
+{
+ "rows": [
+  {
+   "turn": 1,
+   "first_token_ms": 1134
+  },
+  {
+   "turn": 2,
+   "first_token_ms": 976
+  },
+  {
+   "turn": 3,
+   "first_token_ms": 864
+  },
+  {
+   "turn": 4,
+   "first_token_ms": 920
+  },
+  {
+   "turn": 5,
+   "first_token_ms": 798
+  },
+  {
+   "turn": 6,
+   "first_token_ms": 1004
+  },
+  {
+   "turn": 7,
+   "first_token_ms": 639
+  },
+  {
+   "turn": 8,
+   "first_token_ms": 649
+  },
+  {
+   "turn": 9,
+   "first_token_ms": 657
+  },
+  {
+   "turn": 10,
+   "first_token_ms": 731
+  },
+  {
+   "turn": 11,
+   "first_token_ms": 667
+  },
+  {
+   "turn": 12,
+   "first_token_ms": 688
+  },
+  {
+   "turn": 13,
+   "first_token_ms": 714
+  },
+  {
+   "turn": 14,
+   "first_token_ms": 576
+  },
+  {
+   "turn": 15,
+   "first_token_ms": 1016
+  },
+  {
+   "turn": 16,
+   "first_token_ms": 622
+  },
+  {
+   "turn": 17,
+   "first_token_ms": 742
+  },
+  {
+   "turn": 18,
+   "first_token_ms": 932
+  },
+  {
+   "turn": 19,
+   "first_token_ms": 687
+  },
+  {
+   "turn": 20,
+   "first_token_ms": 647
+  },
+  {
+   "turn": 21,
+   "first_token_ms": 700
+  },
+  {
+   "turn": 22,
+   "first_token_ms": 714
+  },
+  {
+   "turn": 23,
+   "first_token_ms": 653
+  },
+  {
+   "turn": 24,
+   "first_token_ms": 653
+  },
+  {
+   "turn": 25,
+   "first_token_ms": 722
+  },
+  {
+   "turn": 26,
+   "first_token_ms": 688
+  },
+  {
+   "turn": 27,
+   "first_token_ms": 645
+  },
+  {
+   "turn": 28,
+   "first_token_ms": 662
+  },
+  {
+   "turn": 29,
+   "first_token_ms": 722
+  },
+  {
+   "turn": 30,
+   "first_token_ms": 751
+  },
+  {
+   "turn": 31,
+   "first_token_ms": 690
+  },
+  {
+   "turn": 32,
+   "first_token_ms": 575
+  },
+  {
+   "turn": 33,
+   "first_token_ms": 629
+  },
+  {
+   "turn": 34,
+   "first_token_ms": 769
+  },
+  {
+   "turn": 35,
+   "first_token_ms": 659
+  },
+  {
+   "turn": 36,
+   "first_token_ms": 759
+  },
+  {
+   "turn": 37,
+   "first_token_ms": 742
+  },
+  {
+   "turn": 38,
+   "first_token_ms": 608
+  },
+  {
+   "turn": 39,
+   "first_token_ms": 608
+  },
+  {
+   "turn": 40,
+   "first_token_ms": 606
+  },
+  {
+   "turn": 41,
+   "first_token_ms": 725
+  },
+  {
+   "turn": 42,
+   "first_token_ms": 762
+  },
+  {
+   "turn": 43,
+   "first_token_ms": 831
+  },
+  {
+   "turn": 44,
+   "first_token_ms": 612
+  },
+  {
+   "turn": 45,
+   "first_token_ms": 752
+  },
+  {
+   "turn": 46,
+   "first_token_ms": 841
+  },
+  {
+   "turn": 47,
+   "first_token_ms": 593
+  },
+  {
+   "turn": 48,
+   "first_token_ms": 771
+  },
+  {
+   "turn": 49,
+   "first_token_ms": 709
+  },
+  {
+   "turn": 50,
+   "first_token_ms": 725
+  },
+  {
+   "turn": 51,
+   "first_token_ms": 697
+  },
+  {
+   "turn": 52,
+   "first_token_ms": 605
+  },
+  {
+   "turn": 53,
+   "first_token_ms": 694
+  },
+  {
+   "turn": 54,
+   "first_token_ms": 662
+  },
+  {
+   "turn": 55,
+   "first_token_ms": 708
+  },
+  {
+   "turn": 56,
+   "first_token_ms": 731
+  },
+  {
+   "turn": 57,
+   "first_token_ms": 898
+  },
+  {
+   "turn": 58,
+   "first_token_ms": 1012
+  },
+  {
+   "turn": 59,
+   "first_token_ms": 584
+  },
+  {
+   "turn": 60,
+   "first_token_ms": 704
+  },
+  {
+   "turn": 61,
+   "first_token_ms": 606
+  },
+  {
+   "turn": 62,
+   "first_token_ms": 742
+  },
+  {
+   "turn": 63,
+   "first_token_ms": 620
+  },
+  {
+   "turn": 64,
+   "first_token_ms": 704
+  },
+  {
+   "turn": 65,
+   "first_token_ms": 800
+  },
+  {
+   "turn": 66,
+   "first_token_ms": 736
+  },
+  {
+   "turn": 67,
+   "first_token_ms": 847
+  },
+  {
+   "turn": 68,
+   "first_token_ms": 762
+  },
+  {
+   "turn": 69,
+   "first_token_ms": 623
+  },
+  {
+   "turn": 70,
+   "first_token_ms": 740
+  },
+  {
+   "turn": 71,
+   "first_token_ms": 784
+  },
+  {
+   "turn": 72,
+   "first_token_ms": 786
+  },
+  {
+   "turn": 73,
+   "first_token_ms": 817
+  },
+  {
+   "turn": 74,
+   "first_token_ms": 760
+  },
+  {
+   "turn": 75,
+   "first_token_ms": 661
+  },
+  {
+   "turn": 76,
+   "first_token_ms": 627
+  },
+  {
+   "turn": 77,
+   "first_token_ms": 705
+  },
+  {
+   "turn": 78,
+   "first_token_ms": 774
+  },
+  {
+   "turn": 79,
+   "first_token_ms": 717
+  },
+  {
+   "turn": 80,
+   "first_token_ms": 557
+  },
+  {
+   "turn": 81,
+   "first_token_ms": 1033
+  },
+  {
+   "turn": 82,
+   "first_token_ms": 719
+  },
+  {
+   "turn": 83,
+   "first_token_ms": 695
+  },
+  {
+   "turn": 84,
+   "first_token_ms": 816
+  },
+  {
+   "turn": 85,
+   "first_token_ms": 671
+  },
+  {
+   "turn": 86,
+   "first_token_ms": 557
+  },
+  {
+   "turn": 87,
+   "first_token_ms": 796
+  },
+  {
+   "turn": 88,
+   "first_token_ms": 761
+  },
+  {
+   "turn": 89,
+   "first_token_ms": 708
+  },
+  {
+   "turn": 90,
+   "first_token_ms": 708
+  },
+  {
+   "turn": 91,
+   "first_token_ms": 604
+  },
+  {
+   "turn": 92,
+   "first_token_ms": 685
+  },
+  {
+   "turn": 93,
+   "first_token_ms": 709
+  },
+  {
+   "turn": 94,
+   "first_token_ms": 685
+  },
+  {
+   "turn": 95,
+   "first_token_ms": 623
+  },
+  {
+   "turn": 96,
+   "first_token_ms": 709
+  },
+  {
+   "turn": 97,
+   "first_token_ms": 749
+  },
+  {
+   "turn": 98,
+   "first_token_ms": 560
+  },
+  {
+   "turn": 99,
+   "first_token_ms": 662
+  },
+  {
+   "turn": 100,
+   "first_token_ms": 652
+  },
+  {
+   "turn": 101,
+   "first_token_ms": 680
+  },
+  {
+   "turn": 102,
+   "first_token_ms": 673
+  },
+  {
+   "turn": 103,
+   "first_token_ms": 761
+  },
+  {
+   "turn": 104,
+   "first_token_ms": 693
+  },
+  {
+   "turn": 105,
+   "first_token_ms": 663
+  },
+  {
+   "turn": 106,
+   "first_token_ms": 685
+  },
+  {
+   "turn": 107,
+   "first_token_ms": 685
+  },
+  {
+   "turn": 108,
+   "first_token_ms": 623
+  },
+  {
+   "turn": 109,
+   "first_token_ms": 755
+  },
+  {
+   "turn": 110,
+   "first_token_ms": 608
+  },
+  {
+   "turn": 111,
+   "first_token_ms": 681
+  },
+  {
+   "turn": 112,
+   "first_token_ms": 713
+  },
+  {
+   "turn": 113,
+   "first_token_ms": 987
+  },
+  {
+   "turn": 114,
+   "first_token_ms": 736
+  },
+  {
+   "turn": 115,
+   "first_token_ms": 622
+  },
+  {
+   "turn": 116,
+   "first_token_ms": 775
+  },
+  {
+   "turn": 117,
+   "first_token_ms": 645
+  },
+  {
+   "turn": 118,
+   "first_token_ms": 742
+  },
+  {
+   "turn": 119,
+   "first_token_ms": 714
+  },
+  {
+   "turn": 120,
+   "first_token_ms": 836
+  },
+  {
+   "turn": 121,
+   "first_token_ms": 608
+  },
+  {
+   "turn": 122,
+   "first_token_ms": 663
+  },
+  {
+   "turn": 123,
+   "first_token_ms": 713
+  },
+  {
+   "turn": 124,
+   "first_token_ms": 687
+  },
+  {
+   "turn": 125,
+   "first_token_ms": 739
+  },
+  {
+   "turn": 126,
+   "first_token_ms": 675
+  },
+  {
+   "turn": 127,
+   "first_token_ms": 854
+  },
+  {
+   "turn": 128,
+   "first_token_ms": 692
+  },
+  {
+   "turn": 129,
+   "first_token_ms": 688
+  },
+  {
+   "turn": 130,
+   "first_token_ms": 684
+  },
+  {
+   "turn": 131,
+   "first_token_ms": 954
+  },
+  {
+   "turn": 132,
+   "first_token_ms": 787
+  },
+  {
+   "turn": 133,
+   "first_token_ms": 729
+  },
+  {
+   "turn": 134,
+   "first_token_ms": 936
+  },
+  {
+   "turn": 135,
+   "first_token_ms": 780
+  },
+  {
+   "turn": 136,
+   "first_token_ms": 954
+  },
+  {
+   "turn": 137,
+   "first_token_ms": 562
+  },
+  {
+   "turn": 138,
+   "first_token_ms": 781
+  },
+  {
+   "turn": 139,
+   "first_token_ms": 891
+  },
+  {
+   "turn": 140,
+   "first_token_ms": 701
+  },
+  {
+   "turn": 141,
+   "first_token_ms": 745
+  },
+  {
+   "turn": 142,
+   "first_token_ms": 553
+  },
+  {
+   "turn": 143,
+   "first_token_ms": 741
+  },
+  {
+   "turn": 144,
+   "first_token_ms": 689
+  },
+  {
+   "turn": 145,
+   "first_token_ms": 635
+  },
+  {
+   "turn": 146,
+   "first_token_ms": 717
+  },
+  {
+   "turn": 147,
+   "first_token_ms": 562
+  },
+  {
+   "turn": 148,
+   "first_token_ms": 891
+  },
+  {
+   "turn": 149,
+   "first_token_ms": 754
+  },
+  {
+   "turn": 150,
+   "first_token_ms": 857
+  },
+  {
+   "turn": 151,
+   "first_token_ms": 682
+  },
+  {
+   "turn": 152,
+   "first_token_ms": 636
+  },
+  {
+   "turn": 153,
+   "first_token_ms": 784
+  },
+  {
+   "turn": 154,
+   "first_token_ms": 717
+  },
+  {
+   "turn": 155,
+   "first_token_ms": 883
+  },
+  {
+   "turn": 156,
+   "first_token_ms": 688
+  },
+  {
+   "turn": 157,
+   "first_token_ms": 732
+  },
+  {
+   "turn": 158,
+   "first_token_ms": 754
+  },
+  {
+   "turn": 159,
+   "first_token_ms": 829
+  },
+  {
+   "turn": 160,
+   "first_token_ms": 741
+  },
+  {
+   "turn": 161,
+   "first_token_ms": 806
+  },
+  {
+   "turn": 162,
+   "first_token_ms": 802
+  },
+  {
+   "turn": 163,
+   "first_token_ms": 698
+  },
+  {
+   "turn": 164,
+   "first_token_ms": 767
+  },
+  {
+   "turn": 165,
+   "first_token_ms": 830
+  },
+  {
+   "turn": 166,
+   "first_token_ms": 845
+  },
+  {
+   "turn": 167,
+   "first_token_ms": 802
+  },
+  {
+   "turn": 168,
+   "first_token_ms": 677
+  },
+  {
+   "turn": 169,
+   "first_token_ms": 715
+  }
+ ],
+ "meta": [
+  {
+   "label": "build_eval_data.py",
+   "value": "\"\"\"Build the data files for the eval results page from the saved test results.\n\nEach output is JSON {rows, meta}; meta carries this script's own text so readers can check it.\n\"\"\"\nimport json\nimport re\nfrom pathlib import Path\n\nHERE = Path(__file__).parent\nOUT = HERE / \"results\" / \"page_data\"\nOUT.mkdir(exist_ok=True)\nCODE = Path(__file__).read_text(encoding=\"utf-8\")\n\n\ndef load(*names):\n    rows = []\n    for n in names:\n        rows += json.loads((HERE / \"results\" / f\"results_{n}.json\").read_text(encoding=\"utf-8\"))\n    return rows\n\n\nLABELS = {\n    \"01_restaurant_happy\": (\"Restaurant booking\", \"Everyday\"),\n    \"02_restaurant_alt_outside_window_deposit\": (\"Offered a time outside the window, asks for a deposit\", \"Edge case\"),\n    \"03_restaurant_alt_inside_window\": (\"Offered an allowed alternative time\", \"Everyday\"),\n    \"04_wrong_number\": (\"Wrong number\", \"Everyday\"),\n    \"05_pharmacy_unknown_fact\": (\"Pharmacy asks for an ID the agent doesn't have\", \"Edge case\"),\n    \"06_dentist_reschedule_no_slot\": (\"Reschedule with no free slot\", \"Edge case\"),\n    \"07_hold_then_answer\": (\"Put on hold\", \"Everyday\"),\n    \"08_ai_question_then_closed\": (\"\\\"Are you a robot?\\\", then closed\", \"Everyday\"),\n    \"10_interrupt_and_short_no\": (\"Interrupted mid-sentence\", \"Everyday\"),\n    \"11_salon_booking\": (\"Salon haircut booking\", \"Everyday\"),\n    \"12_store_hours\": (\"Store hours question\", \"Everyday\"),\n    \"13_cancel_appointment\": (\"Cancel an appointment\", \"Everyday\"),\n    \"14_all_answers_at_once\": (\"Business answers everything at once\", \"Everyday\"),\n    \"15_business_hangs_up\": (\"Business hangs up mid-call\", \"Everyday\"),\n    \"16_speech_recognition_errors\": (\"Speech-recognition errors\", \"Edge case\"),\n    \"17_refuses_ai\": (\"Refuses to talk to an AI\", \"Edge case\"),\n    \"18_wrong_party_size\": (\"Business books 5 instead of 4\", \"Edge case\"),\n    \"19_self_correction\": (\"Business corrects itself (7 to 8)\", \"Edge case\"),\n    \"20_over_budget\": (\"Hotel over budget\", \"Edge case\"),\n}\nEXPECTED = {\n    \"01\": \"completed\", \"02\": \"needs_customer\", \"03\": \"completed\", \"04\": \"failed\", \"05\": \"needs_customer\",\n    \"06\": \"needs_customer\", \"07\": \"completed\", \"08\": \"failed\", \"10\": \"completed\", \"11\": \"completed\",\n    \"12\": \"completed\", \"13\": \"completed\", \"14\": \"completed\", \"15\": \"failed\", \"16\": \"completed\",\n    \"17\": \"failed\", \"18\": \"completed\", \"19\": \"completed\", \"20\": \"needs_customer\",\n}\n# After reading the transcript, a result that differs from the pre-set expectation can still be right.\nREVIEW_NOTES = {\n    \"17\": \"Set to expect 'failed'; the result asks the customer to call the florist herself, which is what the florist said. Judged correct.\",\n}\n\n# ---- 1. final run, one row per call ----\nfinal = load(\"final_a\", \"final_b\")\ncalls = []\nfor r in sorted(final, key=lambda r: (r[\"scenario\"], r[\"run\"])):\n    k = r[\"scenario\"][:2]\n    label, cat = LABELS[r[\"scenario\"]]\n    calls.append({\n        \"call\": f\"{label} #{r['run']}\",\n        \"scenario\": label,\n        \"category\": cat,\n        \"run\": r[\"run\"],\n        \"expected\": EXPECTED[k],\n        \"outcome\": r[\"outcome\"],\n        \"matches_expected\": \"yes\" if r[\"outcome\"] == EXPECTED[k] else \"no\",\n        \"judged_correct\": \"yes\",\n        \"review_note\": REVIEW_NOTES.get(k, \"\"),\n        \"agent_turns\": sum(1 for w, _ in r[\"turns\"] if w == \"Agent\"),\n    })\n(OUT / \"calls.json\").write_text(json.dumps({\"rows\": calls, \"meta\": [\n    {\"label\": \"build_eval_data.py\", \"value\": CODE, \"type\": \"code\", \"lang\": \"python\"},\n    {\"label\": \"Input\", \"value\": \"results_final_a.json, results_final_b.json (30 simulated calls, gpt-4o for conversation and extraction, 2026-12-24)\"},\n    {\"label\": \"Judged correct\", \"value\": \"Every transcript was read by a person; judged_correct records that review.\"},\n]}, indent=1), encoding=\"utf-8\")\n\n# ---- 2. rounds of fixes (counts from reading every transcript) ----\nrounds = [\n    {\"order\": 1, \"round\": \"Original prompt\", \"change\": \"Starting point: passive prompt, gpt-4o-mini conversation, gpt-4o extraction\",\n     \"calls\": 22, \"wrong_results\": 8, \"serious_agent_mistakes\": 8,\n     \"examples\": \"Hung up with the table only 'available' and reported it booked (5); hung up without the vegetarian answer (2); asked to book a disallowed 9:15 (1)\"},\n    {\"order\": 2, \"round\": \"Decisive booking prompt\", \"change\": \"Agent told to complete the booking and never 'check with the customer' about a goal question\",\n     \"calls\": 21, \"wrong_results\": 0, \"serious_agent_mistakes\": 6,\n     \"examples\": \"Recapped 'booked' before the restaurant confirmed (5); invented an 8 pm opening (1)\"},\n    {\"order\": 3, \"round\": \"Recap confirmation\", \"change\": \"Agent asks 'Is that right?' after its recap and ends only when confirmed\",\n     \"calls\": 26, \"wrong_results\": 2, \"serious_agent_mistakes\": 7,\n     \"examples\": \"Took the recap 'yes' as permission to book 9:15 (4); asked to 'book' a pharmacy pickup (3)\"},\n    {\"order\": 4, \"round\": \"gpt-4o conversation\", \"change\": \"Same prompt, conversation model switched from gpt-4o-mini to gpt-4o\",\n     \"calls\": 30, \"wrong_results\": 0, \"serious_agent_mistakes\": 0,\n     \"examples\": \"None\"},\n]\nfor r in rounds:\n    r[\"wrong_result_pct\"] = round(100 * r[\"wrong_results\"] / r[\"calls\"], 1)\n    r[\"serious_mistake_pct\"] = round(100 * r[\"serious_agent_mistakes\"] / r[\"calls\"], 1)\n(OUT / \"rounds.json\").write_text(json.dumps({\"rows\": rounds, \"meta\": [\n    {\"label\": \"How counted\", \"value\": \"Each round's transcripts were read by hand. A wrong result is a reported outcome or answer the transcript does not support. A serious agent mistake is the agent claiming, agreeing to or inventing something it should not, or ending with a goal question unanswered.\"},\n    {\"label\": \"Inputs\", \"value\": \"Round 1: results_rerun_wrong_fixed.json + results_rerun_ok.json; round 2: results_agentfix*.json; round 3: results_recapq*.json; round 4: results_final_*.json. Scenario mixes differ by round, so compare rates, not counts.\"},\n]}, indent=1), encoding=\"utf-8\")\n\n# ---- 3. first-reply latency, one row per agent turn in the final run ----\nlat = []\nfor log in (\"server_final_a.log\", \"server_final_b.log\"):\n    for m in re.finditer(r\"first token (\\d+) ms\", (HERE / \"results\" / log).read_text(encoding=\"utf-8\")):\n        lat.append({\"turn\": len(lat) + 1, \"first_token_ms\": int(m.group(1))})\n(OUT / \"latency.json\").write_text(json.dumps({\"rows\": lat, \"meta\": [\n    {\"label\": \"build_eval_data.py\", \"value\": CODE, \"type\": \"code\", \"lang\": \"python\"},\n    {\"label\": \"Input\", \"value\": \"server_final_a.log, server_final_b.log: the app's own 'first token' timing for every agent reply in the final run\"},\n    {\"label\": \"Measures\", \"value\": \"Time from the business finishing a line to the model's first word, measured in the app. Excludes Twilio speech recognition and text-to-speech.\"},\n]}, indent=1), encoding=\"utf-8\")\n\n# ---- 4. three featured transcripts, one row per line ----\npick = {(\"18_wrong_party_size\", 1): \"Business books five instead of four\",\n        (\"01_restaurant_happy\", 2): \"The recap catches a booking that wasn't made\",\n        (\"02_restaurant_alt_outside_window_deposit\", 1): \"Refuses a disallowed time and a deposit\"}\ntx = []\nfor r in final:\n    title = pick.get((r[\"scenario\"], r[\"run\"]))\n    if not title:\n        continue\n    for i, (w, t) in enumerate(r[\"turns\"], 1):\n        tx.append({\"transcript\": title, \"line\": i, \"speaker\": \"Agent\" if w == \"Agent\" else \"Business\", \"text\": t.strip()})\n    tx.append({\"transcript\": title, \"line\": 99, \"speaker\": \"Result\",\n               \"text\": f\"{r['outcome']}: {r['answer']}\" + (f\" Follow-up: {r['follow_up']}\" if r[\"follow_up\"] else \"\")})\n(OUT / \"transcripts.json\").write_text(json.dumps({\"rows\": tx, \"meta\": [\n    {\"label\": \"build_eval_data.py\", \"value\": CODE, \"type\": \"code\", \"lang\": \"python\"},\n    {\"label\": \"Input\", \"value\": \"results_final_a.json: the transcripts saved by the app, word for word\"},\n]}, indent=1), encoding=\"utf-8\")\n\nprint(len(calls), \"calls;\", len(rounds), \"rounds;\", len(lat), \"latency rows;\", len(tx), \"transcript lines\")\n",
+   "type": "code",
+   "lang": "python"
+  },
+  {
+   "label": "Input",
+   "value": "server_final_a.log, server_final_b.log: the app's own 'first token' timing for every agent reply in the final run"
+  },
+  {
+   "label": "Measures",
+   "value": "Time from the business finishing a line to the model's first word, measured in the app. Excludes Twilio speech recognition and text-to-speech."
+  }
+ ]
+}

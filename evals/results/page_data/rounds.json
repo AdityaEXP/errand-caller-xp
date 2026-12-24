@@ -1,0 +1,58 @@
+{
+ "rows": [
+  {
+   "order": 1,
+   "round": "Original prompt",
+   "change": "Starting point: passive prompt, gpt-4o-mini conversation, gpt-4o extraction",
+   "calls": 22,
+   "wrong_results": 8,
+   "serious_agent_mistakes": 8,
+   "examples": "Hung up with the table only 'available' and reported it booked (5); hung up without the vegetarian answer (2); asked to book a disallowed 9:15 (1)",
+   "wrong_result_pct": 36.4,
+   "serious_mistake_pct": 36.4
+  },
+  {
+   "order": 2,
+   "round": "Decisive booking prompt",
+   "change": "Agent told to complete the booking and never 'check with the customer' about a goal question",
+   "calls": 21,
+   "wrong_results": 0,
+   "serious_agent_mistakes": 6,
+   "examples": "Recapped 'booked' before the restaurant confirmed (5); invented an 8 pm opening (1)",
+   "wrong_result_pct": 0.0,
+   "serious_mistake_pct": 28.6
+  },
+  {
+   "order": 3,
+   "round": "Recap confirmation",
+   "change": "Agent asks 'Is that right?' after its recap and ends only when confirmed",
+   "calls": 26,
+   "wrong_results": 2,
+   "serious_agent_mistakes": 7,
+   "examples": "Took the recap 'yes' as permission to book 9:15 (4); asked to 'book' a pharmacy pickup (3)",
+   "wrong_result_pct": 7.7,
+   "serious_mistake_pct": 26.9
+  },
+  {
+   "order": 4,
+   "round": "gpt-4o conversation",
+   "change": "Same prompt, conversation model switched from gpt-4o-mini to gpt-4o",
+   "calls": 30,
+   "wrong_results": 0,
+   "serious_agent_mistakes": 0,
+   "examples": "None",
+   "wrong_result_pct": 0.0,
+   "serious_mistake_pct": 0.0
+  }
+ ],
+ "meta": [
+  {
+   "label": "How counted",
+   "value": "Each round's transcripts were read by hand. A wrong result is a reported outcome or answer the transcript does not support. A serious agent mistake is the agent claiming, agreeing to or inventing something it should not, or ending with a goal question unanswered."
+  },
+  {
+   "label": "Inputs",
+   "value": "Round 1: results_rerun_wrong_fixed.json + results_rerun_ok.json; round 2: results_agentfix*.json; round 3: results_recapq*.json; round 4: results_final_*.json. Scenario mixes differ by round, so compare rates, not counts."
+  }
+ ]
+}
